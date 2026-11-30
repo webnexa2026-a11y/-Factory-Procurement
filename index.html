@@ -2,36 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAI SHREE GANESH — Farm-to-Factory Procurement & Fleet ERP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JAI SHREE GANESH — Mobile-First Farm-to-Factory Agro ERP</title>
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & STRICT NO-BLUE LIGHT PALETTE
-       Warm Off-White (#FAF9F6), Pure White (#FFFFFF), Soft Cream (#F3EFE6),
-       Warm Stone (#E2DDD2), Forest/Sage Green (#2D6A4F / #1B4332),
-       Warm Amber/Terracotta (#B45309 / #FEF3C7), Crisp Charcoal (#1F2937)
+       STRICT NO-BLUE LIGHT & DAYLIGHT-READABLE PALETTE
+       Warm Off-White (#FAF8F5), Pure White (#FFFFFF), Soft Cream (#F3EFEA),
+       Warm Stone (#E2DDD5), Forest Sage Green (#2D6A4F / #40916C),
+       Warm Terracotta/Amber (#C87D32 / #B45309), Deep Charcoal (#22201E / #57534E)
        ========================================================================== */
     :root {
-      --bg-page: #FAF9F6;
+      --bg-page: #FAF8F5;
       --bg-card: #FFFFFF;
-      --bg-cream: #F3EFE6;
-      --bg-cream-hover: #EAE3D5;
-      --border-stone: #E2DDD2;
-      --border-strong: #C9C1B1;
+      --bg-cream: #F3EFEA;
+      --bg-cream-hover: #E9E2D8;
+      --border-stone: #E2DDD5;
+      --border-strong: #C9C1B4;
       --green-primary: #2D6A4F;
+      --green-mid: #40916C;
       --green-dark: #1B4332;
       --green-soft: #E8F3EE;
       --green-border: #B7D8C8;
       --amber-primary: #B45309;
+      --amber-warm: #C87D32;
       --amber-soft: #FEF3C7;
       --amber-border: #F59E0B;
       --terracotta: #9A3412;
       --terracotta-soft: #FFEDD5;
-      --text-main: #1F2937;
+      --text-main: #22201E;
       --text-muted: #57534E;
       --text-light: #78716C;
-      --shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.06);
-      --shadow-md: 0 4px 12px rgba(31, 41, 55, 0.08);
+      --shadow-sm: 0 1px 3px rgba(34, 32, 30, 0.06);
+      --shadow-md: 0 4px 14px rgba(34, 32, 30, 0.10);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -42,110 +44,155 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      overflow-x: hidden;
+      width: 100%;
     }
 
-    /* TOP HEADER & GLOBAL SEARCH */
+    /* TOP STICKY HEADER + ALWAYS-VISIBLE GLOBAL SEARCH BAR */
     .topbar {
       background-color: var(--bg-card);
       border-bottom: 2px solid var(--border-stone);
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
       box-shadow: var(--shadow-sm);
     }
 
-    .topbar-inner {
+    .topbar-row-1 {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 14px 6px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      min-width: 0;
     }
 
     .brand-badge {
       background-color: var(--green-primary);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 16px;
-      padding: 8px 12px;
+      font-size: 15px;
+      padding: 8px 10px;
       border-radius: var(--radius-sm);
       letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
 
     .brand-title h1 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--green-dark);
       line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-title p {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .global-search-wrap {
-      flex: 1;
-      min-width: 260px;
-      max-width: 460px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ALWAYS-VISIBLE FULL-WIDTH PROMINENT SEARCH BAR */
+    .topbar-search-row {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 6px 14px 10px;
       position: relative;
+    }
+
+    .global-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
     }
 
     .global-search-input {
       width: 100%;
-      padding: 10px 14px 10px 38px;
-      border: 1.5px solid var(--border-strong);
+      min-height: 44px;
+      padding: 10px 42px 10px 40px;
+      border: 2px solid var(--green-primary);
       border-radius: var(--radius-md);
       background-color: var(--bg-page);
       color: var(--text-main);
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 500;
       outline: none;
-      transition: border-color 0.2s, background-color 0.2s;
+      transition: background-color 0.15s, box-shadow 0.15s;
     }
 
     .global-search-input:focus {
-      border-color: var(--green-primary);
       background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px var(--green-soft);
     }
 
     .search-icon {
       position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 15px;
+      left: 13px;
+      font-size: 16px;
+      color: var(--green-dark);
       pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
     }
 
     .search-dropdown {
       position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      right: 0;
+      top: calc(100% - 2px);
+      left: 14px;
+      right: 14px;
       background: #FFFFFF;
-      border: 1.5px solid var(--border-strong);
+      border: 2px solid var(--green-primary);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-md);
-      max-height: 340px;
+      max-height: 360px;
       overflow-y: auto;
-      z-index: 60;
+      z-index: 80;
       display: none;
     }
 
@@ -154,51 +201,47 @@
     }
 
     .search-item {
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border-stone);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      min-height: 48px;
     }
 
-    .search-item:hover {
+    .search-item:hover, .search-item:active {
       background-color: var(--bg-cream);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* NAVIGATION TABS */
-    .nav-bar {
+    /* DESKTOP TOP NAVIGATION BAR */
+    .desktop-nav {
       background-color: var(--bg-cream);
       border-bottom: 1px solid var(--border-stone);
       overflow-x: auto;
     }
 
-    .nav-inner {
+    .desktop-nav-inner {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 8px 16px;
+      padding: 6px 14px;
       display: flex;
       gap: 8px;
       white-space: nowrap;
     }
 
     .nav-tab {
-      padding: 10px 16px;
+      min-height: 44px;
+      padding: 9px 15px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-main);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       transition: all 0.15s;
@@ -215,11 +258,58 @@
       box-shadow: var(--shadow-sm);
     }
 
+    /* MOBILE BOTTOM FIXED NAVIGATION BAR */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 2px solid var(--border-stone);
+      z-index: 60;
+      box-shadow: 0 -2px 10px rgba(34, 32, 30, 0.08);
+      padding: 4px 4px env(safe-area-inset-bottom, 6px);
+    }
+
+    .mobile-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .mob-nav-btn {
+      min-height: 52px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border-radius: 8px;
+      padding: 4px 2px;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .mob-nav-btn .m-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .mob-nav-btn.active {
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+    }
+
     /* MAIN CONTAINER */
     .container {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 16px 14px 86px;
     }
 
     .tab-panel {
@@ -230,26 +320,28 @@
       display: block;
     }
 
-    /* BUTTONS */
+    /* TOUCH-FRIENDLY BUTTONS (MIN 44PX HEIGHT) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      min-height: 44px;
       padding: 10px 16px;
       border-radius: var(--radius-sm);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       transition: all 0.15s;
       text-decoration: none;
     }
 
     .btn-sm {
-      padding: 6px 10px;
+      min-height: 36px;
+      padding: 6px 11px;
       font-size: 12px;
-      border-radius: 6px;
+      border-radius: 7px;
     }
 
     .btn-primary {
@@ -257,7 +349,7 @@
       color: #FFFFFF;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover, .btn-primary:active {
       background-color: var(--green-dark);
     }
 
@@ -267,7 +359,7 @@
       border-color: var(--border-strong);
     }
 
-    .btn-cream:hover {
+    .btn-cream:hover, .btn-cream:active {
       background-color: var(--bg-cream-hover);
     }
 
@@ -277,7 +369,7 @@
       border-color: var(--amber-border);
     }
 
-    .btn-amber:hover {
+    .btn-amber:hover, .btn-amber:active {
       background-color: #FDE68A;
     }
 
@@ -287,8 +379,33 @@
       border-color: var(--green-primary);
     }
 
-    .btn-outline:hover {
+    .btn-outline:hover, .btn-outline:active {
       background-color: var(--green-soft);
+    }
+
+    /* PILL SWITCHERS */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      min-height: 38px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background-color: var(--green-primary);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
     }
 
     /* CARDS & GRIDS */
@@ -296,9 +413,9 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border-stone);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card-header {
@@ -314,22 +431,22 @@
 
     .card-title {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--green-dark);
     }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .kpi-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-stone);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 14px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -343,9 +460,14 @@
       border-color: var(--amber-border);
     }
 
+    .kpi-card.highlight-cream {
+      background-color: var(--bg-cream);
+      border-color: var(--border-strong);
+    }
+
     .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: var(--text-muted);
@@ -353,7 +475,7 @@
     }
 
     .kpi-value {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -362,6 +484,39 @@
       font-size: 12px;
       color: var(--text-muted);
       margin-top: 4px;
+    }
+
+    /* CHARTS LAYOUT */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .chart-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
     }
 
     /* BADGES */
@@ -401,7 +556,7 @@
     /* FORMS */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
     }
 
@@ -418,12 +573,13 @@
     }
 
     .form-control {
+      min-height: 44px;
       padding: 9px 12px;
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background-color: #FFFFFF;
       color: var(--text-main);
-      font-size: 14px;
+      font-size: 15px;
       outline: none;
     }
 
@@ -432,22 +588,22 @@
       background-color: var(--bg-page);
     }
 
-    /* BAG-BY-BAG REGISTER GRID (Matches Physical Mandi Notebook) */
+    /* TOUCH-FRIENDLY BAG REGISTER GRID */
     .bag-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
       gap: 8px;
       background-color: var(--bg-cream);
-      padding: 14px;
+      padding: 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
     }
 
     .bag-cell {
       background: #FFFFFF;
-      border: 1px solid var(--border-stone);
-      border-radius: 6px;
-      padding: 4px 6px;
+      border: 1.5px solid var(--border-stone);
+      border-radius: 8px;
+      padding: 5px 7px;
       display: flex;
       flex-direction: column;
     }
@@ -462,11 +618,11 @@
       width: 100%;
       border: none;
       outline: none;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       color: var(--green-dark);
       background: transparent;
-      padding: 2px 0;
+      padding: 3px 0;
     }
 
     .bag-cell:focus-within {
@@ -491,14 +647,14 @@
     th {
       background-color: var(--bg-cream);
       color: var(--text-main);
-      font-weight: 700;
-      padding: 10px 12px;
+      font-weight: 800;
+      padding: 10px 11px;
       border-bottom: 1.5px solid var(--border-strong);
       white-space: nowrap;
     }
 
     td {
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-bottom: 1px solid var(--border-stone);
       vertical-align: middle;
     }
@@ -507,16 +663,30 @@
       background-color: #FCFBF8;
     }
 
+    /* TWO-COLUMN SPLIT FOR KHATA & MULTI-YEAR REPORT */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 980px) {
+      .split-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
     /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(31, 41, 55, 0.55);
+      background: rgba(34, 32, 30, 0.58);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      padding: 12px;
+      z-index: 120;
     }
 
     .modal-backdrop.active {
@@ -525,29 +695,33 @@
 
     .modal-box {
       background: #FFFFFF;
-      border: 1.5px solid var(--border-strong);
+      border: 2px solid var(--border-strong);
       border-radius: var(--radius-lg);
       max-width: 780px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-md);
     }
 
-    /* TOAST MESSAGE */
+    /* TOAST */
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 72px;
+      right: 16px;
+      left: 16px;
+      max-width: 420px;
+      margin: 0 auto;
       background-color: var(--green-dark);
       color: #FFFFFF;
-      padding: 12px 18px;
+      padding: 12px 16px;
       border-radius: var(--radius-sm);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: var(--shadow-md);
       z-index: 200;
+      text-align: center;
       display: none;
     }
 
@@ -557,20 +731,43 @@
 
     /* DISPATCH SHEET (JAI SHREE GANESH FORMAT) */
     .dispatch-paper {
-      border: 2px solid #1F2937;
-      padding: 18px;
+      border: 2px solid #22201E;
+      padding: 16px;
       background: #FFFFFF;
-      color: #1F2937;
-      margin-top: 12px;
+      color: #22201E;
+      margin-top: 10px;
     }
 
     .dispatch-paper table,
     .dispatch-paper th,
     .dispatch-paper td {
-      border: 1px solid #1F2937;
+      border: 1px solid #22201E;
     }
 
-    /* PRINT STYLES FOR DAILY PDF & DISPATCH SHEET */
+    /* MOBILE BREAKPOINT ADAPTATIONS */
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-bottom-nav {
+        display: block;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .kpi-value {
+        font-size: 19px;
+      }
+      .brand-title p {
+        display: none;
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* PRINT STYLES FOR PDF EXPORT */
     @media print {
       body * {
         visibility: hidden;
@@ -583,49 +780,28 @@
         left: 0;
         top: 0;
         width: 100%;
-        padding: 12px;
+        padding: 10px;
         background: #FFFFFF !important;
       }
       .no-print {
         display: none !important;
       }
     }
-
-    @media (max-width: 640px) {
-      .kpi-value {
-        font-size: 20px;
-      }
-      .topbar-inner {
-        padding: 10px 12px;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER WITH GLOBAL SEARCH & LANGUAGE TOGGLE -->
+  <!-- ========================================================================
+       TOP HEADER WITH ALWAYS-VISIBLE PROMINENT GLOBAL SEARCH & LANGUAGE SWITCH
+       ======================================================================== -->
   <header class="topbar no-print">
-    <div class="topbar-inner">
+    <div class="topbar-row-1">
       <div class="brand">
         <div class="brand-badge">JSG</div>
         <div class="brand-title">
-          <h1 data-i18n="appTitle">JAI SHREE GANESH — Factory Procurement</h1>
-          <p data-i18n="appSubtitle">Direct Farmer Purchase • Own Fleet • Bag Weighing & Ledger</p>
+          <h1 data-i18n="appTitle">JAI SHREE GANESH — Agro Factory ERP</h1>
+          <p data-i18n="appSubtitle">Direct Farmer Procurement • Own Fleet • Live Inventory • Multi-Year Reports</p>
         </div>
-      </div>
-
-      <!-- GLOBAL SEARCH BAR -->
-      <div class="global-search-wrap">
-        <span class="search-icon">🔍</span>
-        <input
-          type="text"
-          id="globalSearchInput"
-          class="global-search-input"
-          placeholder="Search Mobile, Farmer Name, Village, Vehicle No..."
-          data-i18n-placeholder="searchPlaceholder"
-          autocomplete="off"
-        />
-        <div id="globalSearchDropdown" class="search-dropdown"></div>
       </div>
 
       <div class="header-actions">
@@ -633,57 +809,100 @@
           🌐 हिंदी / English
         </button>
         <button class="btn btn-outline btn-sm" onclick="resetDemoData()" title="Restore sample entries">
-          ↻ <span data-i18n="resetDemo">Reset Demo</span>
+          ↻ <span data-i18n="resetDemo">Reset</span>
         </button>
       </div>
     </div>
 
-    <!-- MAIN NAVIGATION TABS -->
-    <nav class="nav-bar">
-      <div class="nav-inner">
+    <!-- PROMINENT ALWAYS-VISIBLE GLOBAL SEARCH BAR -->
+    <div class="topbar-search-row">
+      <div class="global-search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="globalSearchInput"
+          class="global-search-input"
+          placeholder="Search Farmer Name, Mobile (98290...), Village (Bhiyand), Crop, or Vehicle (RJ55GA6271)..."
+          data-i18n-placeholder="searchPlaceholder"
+          autocomplete="off"
+        />
+        <button id="searchClearBtn" class="search-clear-btn" onclick="clearGlobalSearch()" aria-label="Clear search">✕</button>
+      </div>
+      <div id="globalSearchDropdown" class="search-dropdown"></div>
+    </div>
+
+    <!-- DESKTOP TOP NAVIGATION -->
+    <nav class="desktop-nav">
+      <div class="desktop-nav-inner">
         <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
-          📊 <span data-i18n="tabDashboard">Today's Dashboard</span>
+          📊 <span data-i18n="tabDashboard">Dashboard & Graphs</span>
         </button>
         <button class="nav-tab" data-tab="weighing" onclick="switchTab('weighing')">
-          ⚖️ <span data-i18n="tabWeighing">Bag Weighing Entry</span>
+          ⚖️ <span data-i18n="tabWeighing">Bag Weighing Slip</span>
         </button>
         <button class="nav-tab" data-tab="fleet" onclick="switchTab('fleet')">
-          🚛 <span data-i18n="tabFleet">Own Fleet & Trip Expense</span>
+          🚛 <span data-i18n="tabFleet">Own Fleet & Diesel</span>
+        </button>
+        <button class="nav-tab" data-tab="inventory" onclick="switchTab('inventory')">
+          🏭 <span data-i18n="tabInventory">Godown Inventory</span>
         </button>
         <button class="nav-tab" data-tab="ledger" onclick="switchTab('ledger')">
-          📒 <span data-i18n="tabLedger">Farmer Khata & Audit</span>
-        </button>
-        <button class="nav-tab" data-tab="dailyPdf" onclick="switchTab('dailyPdf')">
-          📄 <span data-i18n="tabDailyPdf">Daily Closing PDF & Expenses</span>
+          📒 <span data-i18n="tabLedger">Khata & 1-2 Yr Reports</span>
         </button>
       </div>
     </nav>
   </header>
 
+  <!-- MOBILE BOTTOM NAVIGATION BAR (ULTRA TOUCH-FRIENDLY) -->
+  <nav class="mobile-bottom-nav no-print">
+    <div class="mobile-nav-grid">
+      <button class="mob-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+        <span class="m-icon">📊</span>
+        <span data-i18n="mobHome">Home</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="weighing" onclick="switchTab('weighing')">
+        <span class="m-icon">⚖️</span>
+        <span data-i18n="mobWeigh">Weighing</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="fleet" onclick="switchTab('fleet')">
+        <span class="m-icon">🚛</span>
+        <span data-i18n="mobFleet">Fleet</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="inventory" onclick="switchTab('inventory')">
+        <span class="m-icon">🏭</span>
+        <span data-i18n="mobStock">Stock</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="ledger" onclick="switchTab('ledger')">
+        <span class="m-icon">📒</span>
+        <span data-i18n="mobReports">Khata/PDF</span>
+      </button>
+    </div>
+  </nav>
+
   <main class="container">
 
     <!-- ======================================================================
-         TAB 1: UPFRONT DASHBOARD & TODAY'S SUMMARY
+         TAB 1: DASHBOARD & INTERACTIVE VISUAL GRAPHS (ग्राफ और डैशबोर्ड)
          ====================================================================== -->
     <section id="tab-dashboard" class="tab-panel active">
-      <!-- QUICK ACTION BAR -->
+      <!-- QUICK MOBILE-FRIENDLY ACTION STRIP -->
       <div class="card" style="background-color: var(--bg-cream); border-color: var(--border-strong);">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
           <div>
-            <div style="font-size:13px; font-weight:700; color:var(--text-muted);" id="dashboardDateLabel"></div>
-            <h2 style="font-size:18px; font-weight:800; color:var(--green-dark);" data-i18n="welcomeBanner">
-              Live Factory Procurement & Fleet Control
+            <div style="font-size:12px; font-weight:700; color:var(--text-muted);" id="dashboardDateLabel"></div>
+            <h2 style="font-size:17px; font-weight:800; color:var(--green-dark);" data-i18n="welcomeBanner">
+              Live Factory Procurement & Movement Graphs
             </h2>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button class="btn btn-primary" onclick="switchTab('weighing')">
-              ➕ <span data-i18n="btnNewWeighing">New Bag Weighing Entry</span>
+              ➕ <span data-i18n="btnNewWeighing">New Weighing Slip</span>
             </button>
-            <button class="btn btn-outline" onclick="switchTab('fleet')">
-              🚛 <span data-i18n="btnNewTrip">Vehicle Trip & Diesel</span>
+            <button class="btn btn-outline" onclick="switchTab('inventory')">
+              🏭 <span data-i18n="btnViewStock">Godown Stock</span>
             </button>
-            <button class="btn btn-amber" onclick="openDailyClosingPrint()">
-              🖨️ <span data-i18n="btnPrintDailyPdf">Print Today's Closing PDF</span>
+            <button class="btn btn-amber" onclick="jumpToDateReport('TODAY')">
+              📄 <span data-i18n="btnDailyPdf">Daily Closing PDF</span>
             </button>
           </div>
         </div>
@@ -692,29 +911,57 @@
       <!-- KPI SCORECARDS -->
       <div class="kpi-grid" id="dashboardKpis"></div>
 
-      <!-- CROP-WISE BREAKDOWN STRIP -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title" data-i18n="cropBreakdownTitle">Today's Crop-Wise Summary (फसल अनुसार आज की खरीद)</div>
-          <span class="badge badge-green" data-i18n="directFactoryBadge">100% Direct Factory Inward</span>
-        </div>
-        <div id="cropSummaryGrid" class="kpi-grid" style="margin-bottom:0;"></div>
-      </div>
-
-      <!-- RECENT / TODAY'S FARMER PROCUREMENT TABLE -->
+      <!-- INTERACTIVE VISUAL CHARTS (INWARD VS OUTWARD MOVEMENT & CROP SHARE) -->
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title" data-i18n="recentEntriesTitle">Farmer Procurement Entries (आज और हाल की खरीद)</div>
-            <div style="font-size:12px; color:var(--text-muted);" data-i18n="recentEntriesSub">
-              Click "Set Rate" on pending rows, "Edit" to modify with audit log, or "WhatsApp Slip" to send receipt.
+            <div class="card-title" data-i18n="graphsTitle">📈 Daily Stock Movement & Crop Share Graphs (आवक बनाम बिक्री ग्राफ)</div>
+            <div style="font-size:12px; color:var(--text-muted);" data-i18n="graphsSub">
+              Visual comparison of how much Quintals arrived from farmers vs dispatched/sold each day.
             </div>
           </div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <select id="dashDateFilter" class="form-control" style="padding:6px 10px; font-size:13px;" onchange="renderDashboard()">
-              <option value="ALL">All Dates (सभी तारीखें)</option>
-              <option value="TODAY" selected>Today's Entries (आज की एंट्री)</option>
-            </select>
+          <div class="pill-group">
+            <button class="pill-btn active" id="chartRange7" onclick="setDashboardChartDays(7)">Last 7 Days</button>
+            <button class="pill-btn" id="chartRange14" onclick="setDashboardChartDays(14)">Last 14 Days</button>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <!-- CHART 1: DAILY INWARD VS OUTWARD BAR GRAPH -->
+          <div class="chart-box">
+            <div style="font-size:13px; font-weight:800; color:var(--green-dark); margin-bottom:6px;" data-i18n="chart1Heading">
+              1. Day-by-Day Inward (खरीद) vs Outward Sale (बिक्री) — Quintals
+            </div>
+            <div id="movementSvgChart" style="width:100%; overflow-x:auto;"></div>
+            <div class="chart-legend">
+              <span><span class="legend-dot" style="background:var(--green-primary);"></span><span data-i18n="legInward">Farmer Inward (आया)</span></span>
+              <span><span class="legend-dot" style="background:var(--amber-warm);"></span><span data-i18n="legOutward">Factory Outward Sale (गया)</span></span>
+            </div>
+          </div>
+
+          <!-- CHART 2: CROP-WISE GODOWN STOCK & PURCHASE VALUE -->
+          <div class="chart-box">
+            <div style="font-size:13px; font-weight:800; color:var(--green-dark); margin-bottom:6px;" data-i18n="chart2Heading">
+              2. Crop-Wise Closing Stock & Purchase Value Share
+            </div>
+            <div id="cropShareVisual"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT / FILTERED PROCUREMENT SLIPS TABLE -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" data-i18n="recentEntriesTitle">Farmer Purchase Slips (किसानों की खरीद पर्चियां)</div>
+            <div style="font-size:12px; color:var(--text-muted);" data-i18n="recentEntriesSub">
+              Tap "Set Rate" on pending slips, "Edit" with audit trail, or "WhatsApp" to share slip.
+            </div>
+          </div>
+          <div class="pill-group">
+            <button class="pill-btn active" id="dashPillToday" onclick="setDashFilter('TODAY')">Today (आज)</button>
+            <button class="pill-btn" id="dashPill7" onclick="setDashFilter('7DAYS')">Last 7 Days</button>
+            <button class="pill-btn" id="dashPillAll" onclick="setDashFilter('ALL')">All Slips</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -722,12 +969,12 @@
             <thead>
               <tr>
                 <th data-i18n="thDate">Date</th>
-                <th data-i18n="thFarmer">Farmer & Father / Village</th>
+                <th data-i18n="thFarmer">Farmer / Village</th>
                 <th data-i18n="thMobile">Mobile</th>
                 <th data-i18n="thVehicle">Vehicle</th>
                 <th data-i18n="thCrop">Crop</th>
-                <th data-i18n="thBags">Bags (नग)</th>
-                <th data-i18n="thNetQtl">Net Quintal</th>
+                <th data-i18n="thBags">Bags</th>
+                <th data-i18n="thNetQtl">Net Qtl</th>
                 <th data-i18n="thRate">Rate (₹/Qtl)</th>
                 <th data-i18n="thAmount">Total (₹)</th>
                 <th data-i18n="thActions">Actions</th>
@@ -740,47 +987,47 @@
     </section>
 
     <!-- ======================================================================
-         TAB 2: FAST BAG-BY-BAG WEIGHING ENTRY
+         TAB 2: FAST BAG-BY-BAG WEIGHING ENTRY (तौल पर्ची - REGISTER GRID)
          ====================================================================== -->
     <section id="tab-weighing" class="tab-panel">
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title" data-i18n="weighingHeader">⚖️ Fast Bag-by-Bag Weighing Register (कांटा तौल पर्ची)</div>
+            <div class="card-title" data-i18n="weighingHeader">⚖️ Fast Bag-by-Bag Weighing Slip (कांटा तौल पर्ची)</div>
             <div style="font-size:12px; color:var(--text-muted);" data-i18n="weighingSub">
-              Type Mobile Number first to auto-load returning farmer. Press ENTER inside bag boxes to jump fast.
+              Enter Mobile No. first to auto-load returning farmer. Press Enter/Next inside bag boxes to jump fast.
             </div>
           </div>
           <div id="returningFarmerAlert"></div>
         </div>
 
-        <!-- STEP 1: FARMER & TRIP DETAILS -->
-        <div class="form-grid" style="margin-bottom:14px;">
+        <!-- FARMER & CROP DETAILS -->
+        <div class="form-grid" style="margin-bottom:12px;">
           <div class="form-group">
-            <label class="form-label" data-i18n="lblMobile">Farmer Mobile Number * (यूनिक ID)</label>
-            <input type="tel" id="wMobile" class="form-control" placeholder="e.g. 9829011223" oninput="handleFarmerLookup(this.value)" />
+            <label class="form-label" data-i18n="lblMobile">Farmer Mobile No. * (यूनिक ID)</label>
+            <input type="tel" id="wMobile" class="form-control" placeholder="e.g. 9829054909" oninput="handleFarmerLookup(this.value)" />
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="lblFarmerName">Farmer Name * (किसान का नाम)</label>
-            <input type="text" id="wName" class="form-control" placeholder="e.g. Ramkaran Choudhary" />
+            <input type="text" id="wName" class="form-control" placeholder="e.g. Ugamdan Dholiya" />
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="lblFatherName">Father's Name (पिता का नाम)</label>
-            <input type="text" id="wFather" class="form-control" placeholder="e.g. S/O Bhagwanaram" />
+            <input type="text" id="wFather" class="form-control" placeholder="e.g. S/O Khetadan" />
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="lblVillage">Village (गाँव)</label>
-            <input type="text" id="wVillage" class="form-control" placeholder="e.g. Chorimana / Bhiyand" />
+            <input type="text" id="wVillage" class="form-control" placeholder="e.g. Bhiyand / Chorimana" />
           </div>
         </div>
 
-        <div class="form-grid" style="margin-bottom:16px;">
+        <div class="form-grid" style="margin-bottom:14px;">
           <div class="form-group">
-            <label class="form-label" data-i18n="lblDate">Purchase Date (तारीख)</label>
+            <label class="form-label" data-i18n="lblDate">Date (तारीख)</label>
             <input type="date" id="wDate" class="form-control" />
           </div>
           <div class="form-group">
-            <label class="form-label" data-i18n="lblVehicleSelect">Own Vehicle / Trip (गाड़ी नंबर)</label>
+            <label class="form-label" data-i18n="lblVehicleSelect">Own Vehicle / Trip (गाड़ी)</label>
             <select id="wVehicle" class="form-control"></select>
           </div>
           <div class="form-group">
@@ -789,39 +1036,35 @@
               <option value="Jeera">Jeera (जीरा)</option>
               <option value="Moongfali">Moongfali (मूंगफली)</option>
               <option value="Isabgol">Isabgol (इसबगोल)</option>
-              <option value="Mustard">Mustard / Raida (सरसों)</option>
+              <option value="Sarson">Sarson / Mustard (सरसों)</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label" data-i18n="lblQuality">Quality / Moisture Note (नमी / रिमार्क)</label>
-            <input type="text" id="wQuality" class="form-control" placeholder="e.g. Dry / Kata / Purawa" />
+            <label class="form-label" data-i18n="lblMoisture">Moisture / Quality Cut % (नमी कटौती %)</label>
+            <input type="number" step="0.5" min="0" max="25" id="wMoisturePct" class="form-control" value="0" oninput="recalculateWeighing()" />
           </div>
         </div>
 
-        <!-- STEP 2: REGISTER-STYLE BAG WEIGHTS GRID -->
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
-          <div style="font-weight:700; font-size:14px; color:var(--green-dark);" data-i18n="bagGridTitle">
-            Enter Each Bag Weight in KG (हर बोरी का वजन किलो में डालें):
+        <!-- REGISTER-STYLE BAG WEIGHTS GRID -->
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <div style="font-weight:800; font-size:14px; color:var(--green-dark);" data-i18n="bagGridTitle">
+            Bag-by-Bag Weights in KG (हर बोरी का वजन किलो में):
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-            <label style="font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer; background:var(--bg-cream); padding:5px 10px; border-radius:6px; border:1px solid var(--border-stone);">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <label style="font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer; background:var(--bg-cream); padding:6px 10px; border-radius:8px; border:1px solid var(--border-stone); min-height:38px;">
               <input type="checkbox" id="wBardanaToggle" checked onchange="recalculateWeighing()" />
-              <span data-i18n="lblBardana">Deduct Empty Bag (बारदाना):</span>
-              <input type="number" id="wBardanaGrams" value="500" style="width:58px; padding:2px 4px; border:1px solid var(--border-strong); border-radius:4px;" onchange="recalculateWeighing()" /> g/bag
+              <span data-i18n="lblBardana">Bardana (बारदाना):</span>
+              <input type="number" id="wBardanaGrams" value="500" style="width:56px; padding:3px 5px; border:1px solid var(--border-strong); border-radius:5px; font-weight:700;" onchange="recalculateWeighing()" /> g
             </label>
-            <button type="button" class="btn btn-cream btn-sm" onclick="addBagBoxes(10)">
-              + <span data-i18n="btnAdd10Bags">Add 10 Bag Boxes</span>
-            </button>
-            <button type="button" class="btn btn-cream btn-sm" onclick="clearBagBoxes()">
-              ✕ <span data-i18n="btnClearBags">Clear Grid</span>
-            </button>
+            <button type="button" class="btn btn-cream btn-sm" onclick="addBagBoxes(10)">+ 10 Bags</button>
+            <button type="button" class="btn btn-cream btn-sm" onclick="clearBagBoxes()">✕ Clear</button>
           </div>
         </div>
 
         <div id="bagGridContainer" class="bag-grid"></div>
 
         <!-- LIVE WEIGHT & OPTIONAL RATE SUMMARY -->
-        <div class="kpi-grid" style="margin-top:16px;">
+        <div class="kpi-grid" style="margin-top:14px;">
           <div class="kpi-card highlight-green">
             <div class="kpi-label" data-i18n="liveBags">Total Bags (कुल नग)</div>
             <div class="kpi-value" id="liveTotalBags">0</div>
@@ -830,151 +1073,257 @@
           <div class="kpi-card highlight-green">
             <div class="kpi-label" data-i18n="liveNetQtl">Net Weight (पक्का वजन)</div>
             <div class="kpi-value" id="liveNetQuintal">0.000 Qtl</div>
-            <div class="kpi-sub" id="liveNetKgSub">0.00 KG (after Bardana)</div>
+            <div class="kpi-sub" id="liveNetKgSub">0.00 Net KG</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label" data-i18n="lblOptionalRate">Rate ₹ / Quintal (Optional - मर्जी से)</div>
-            <input type="number" id="wRate" class="form-control" placeholder="Leave blank if rate pending" oninput="recalculateWeighing()" style="margin-top:4px; font-weight:700;" />
-            <label style="font-size:12px; color:var(--amber-primary); font-weight:600; display:flex; align-items:center; gap:5px; margin-top:6px; cursor:pointer;">
+            <div class="kpi-label" data-i18n="lblOptionalRate">Rate ₹ / Quintal (Optional)</div>
+            <input type="number" id="wRate" class="form-control" placeholder="Blank = Rate Pending" oninput="recalculateWeighing()" style="margin-top:4px; font-weight:800;" />
+            <label style="font-size:12px; color:var(--amber-primary); font-weight:700; display:flex; align-items:center; gap:5px; margin-top:6px; cursor:pointer;">
               <input type="checkbox" id="wRatePendingCheck" onchange="toggleRatePendingInput()" />
-              <span data-i18n="chkRatePending">Rate Pending (भाव बाद में तय होगा)</span>
+              <span data-i18n="chkRatePending">Rate Pending (भाव बाद में)</span>
             </label>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label" data-i18n="liveTotalAmt">Total Payable Amount (कुल कीमत)</div>
+            <div class="kpi-label" data-i18n="liveTotalAmt">Payable Amount (कुल कीमत)</div>
             <div class="kpi-value" id="liveTotalAmount">₹ 0</div>
             <div class="kpi-sub" id="liveRateStatusSub">Enter rate or save as Rate Pending</div>
           </div>
         </div>
 
-        <!-- SAVE BUTTONS -->
-        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:12px;">
-          <button type="button" class="btn btn-primary" style="padding:12px 24px; font-size:15px;" onclick="saveWeighingEntry(false)">
-            💾 <span data-i18n="btnSaveEntry">Save Purchase Entry</span>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:10px;">
+          <button type="button" class="btn btn-primary" onclick="saveWeighingEntry(false)">
+            💾 <span data-i18n="btnSaveEntry">Save Purchase Slip</span>
           </button>
-          <button type="button" class="btn btn-outline" style="padding:12px 20px; font-size:15px;" onclick="saveWeighingEntry(true)">
-            📲 <span data-i18n="btnSaveAndSlip">Save & View Farmer WhatsApp Slip</span>
+          <button type="button" class="btn btn-outline" onclick="saveWeighingEntry(true)">
+            📲 <span data-i18n="btnSaveAndSlip">Save & WhatsApp Slip</span>
           </button>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         TAB 3: OWN FLEET, TRIP EXPENSE & VEHICLE DISPATCH SHEET
+         TAB 3: OWN FLEET, DIESEL & JAI SHREE GANESH VEHICLE SHEET
          ====================================================================== -->
     <section id="tab-fleet" class="tab-panel">
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title" data-i18n="fleetHeader">🚛 Own Fleet Trip, Diesel & Landed Cost Manager</div>
+            <div class="card-title" data-i18n="fleetHeader">🚛 Own Fleet Trips, Diesel & Landed Cost</div>
             <div style="font-size:12px; color:var(--text-muted);" data-i18n="fleetSub">
-              Track diesel, driver advance, mileage, factory weighbridge shrinkage & print JAI SHREE GANESH vehicle sheet.
+              Track diesel mileage, driver cash balance, factory weighbridge shrinkage & print JAI SHREE GANESH sheet.
             </div>
           </div>
           <button class="btn btn-primary btn-sm" onclick="openNewTripModal()">
-            ➕ <span data-i18n="btnCreateTrip">Add New Vehicle Trip</span>
+            ➕ <span data-i18n="btnCreateTrip">New Vehicle Trip</span>
           </button>
         </div>
-
         <div id="fleetTripsContainer"></div>
       </div>
     </section>
 
     <!-- ======================================================================
-         TAB 4: FARMER LIFETIME LEDGER & AUDIT TRAIL
+         TAB 4: LIVE GODOWN INVENTORY & OUTWARD DISPATCH (गोदाम इन्वेंटरी)
          ====================================================================== -->
-    <section id="tab-ledger" class="tab-panel">
+    <section id="tab-inventory" class="tab-panel">
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title" data-i18n="ledgerHeader">📒 Farmer Lifetime Khata & Multi-Month Ledger</div>
-            <div style="font-size:12px; color:var(--text-muted);" data-i18n="ledgerSub">
-              Select any farmer to view all supplies across months/vehicles, record payments, or inspect edit audit logs.
+            <div class="card-title" data-i18n="invHeader">🏭 Live Factory Godown Inventory & Outward Sales</div>
+            <div style="font-size:12px; color:var(--text-muted);" data-i18n="invSub">
+              Real-time stock across all crops: Total Farmer Inward minus Processing Loss & Outward Party Sales.
             </div>
           </div>
-          <div style="min-width:260px;">
-            <select id="ledgerFarmerSelect" class="form-control" onchange="renderSelectedFarmerLedger()"></select>
-          </div>
+          <span class="badge badge-green" data-i18n="invAutoBadge">Auto-Synced with Purchases & Sales</span>
         </div>
 
-        <div id="farmerLedgerContent"></div>
-      </div>
-    </section>
+        <!-- CROP INVENTORY CARDS -->
+        <div class="kpi-grid" id="inventoryCropCards"></div>
 
-    <!-- ======================================================================
-         TAB 5: DAILY CLOSING PDF REPORT & FACTORY OTHER EXPENSES
-         ====================================================================== -->
-    <section id="tab-dailyPdf" class="tab-panel">
-      <div class="card no-print">
-        <div class="card-header">
-          <div>
-            <div class="card-title" data-i18n="dailyPdfHeader">📄 Daily Closing Register PDF & Factory Other Expenses</div>
-            <div style="font-size:12px; color:var(--text-muted);" data-i18n="dailyPdfSub">
-              Automatically combines all farmers, crops, vehicle diesel & factory daily expenses into a 1-click printable PDF.
+        <!-- RECORD OUTWARD SALE / FACTORY DISPATCH FORM -->
+        <div style="background:var(--bg-cream); padding:14px; border-radius:var(--radius-md); border:1.5px solid var(--border-strong); margin-bottom:16px;">
+          <div style="font-weight:800; font-size:14px; color:var(--green-dark); margin-bottom:10px;" data-i18n="outwardFormTitle">
+            📤 Record Outward Sale / Factory Dispatch (फैक्ट्री से बाहर माल बिक्री / रवानगी)
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Sale / Dispatch Date</label>
+              <input type="date" id="outDate" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Buyer Party / Mandi Name *</label>
+              <input type="text" id="outParty" class="form-control" placeholder="e.g. Unjha Spice Exports / Jodhpur Mandi" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Crop</label>
+              <select id="outCrop" class="form-control">
+                <option value="Jeera">Jeera (जीरा)</option>
+                <option value="Moongfali">Moongfali (मूंगफली)</option>
+                <option value="Isabgol">Isabgol (इसबगोल)</option>
+                <option value="Sarson">Sarson (सरसों)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dispatched Quintals *</label>
+              <input type="number" step="0.01" id="outQtl" class="form-control" placeholder="e.g. 25.50" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cleaning / Processing Loss (Qtl)</label>
+              <input type="number" step="0.01" id="outLossQtl" class="form-control" value="0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sale Rate (₹/Quintal)</label>
+              <input type="number" id="outRate" class="form-control" placeholder="e.g. 26200" />
             </div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <input type="date" id="closingReportDate" class="form-control" onchange="renderDailyClosingReport()" />
-            <button class="btn btn-primary" onclick="window.print()">
-              🖨️ <span data-i18n="btnExportPdf">Print / Save as PDF</span>
+          <div style="margin-top:12px; text-align:right;">
+            <button class="btn btn-primary" onclick="saveOutwardSale()">
+              ✓ Record Outward Dispatch & Update Godown Stock
             </button>
           </div>
         </div>
 
-        <!-- ADD FACTORY OTHER EXPENSE FORM -->
-        <div style="background:var(--bg-cream); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-strong);">
-          <div style="font-weight:700; font-size:13px; color:var(--green-dark); margin-bottom:8px;" data-i18n="addOtherExpTitle">
-            + Add Factory Daily Other Expense (चाय-पानी, कांटा मजदूरी, खाली बारदाना, बिजली आदि)
+        <!-- OUTWARD DISPATCH HISTORY TABLE -->
+        <h4 style="font-size:14px; font-weight:800; color:var(--green-dark); margin-bottom:8px;">Recent Factory Outward Dispatches (बिक्री रजिस्टर)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Buyer Party / Mandi</th>
+                <th>Crop</th>
+                <th>Sold Quintals</th>
+                <th>Cleaning Loss</th>
+                <th>Sale Rate</th>
+                <th>Sale Value (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="outwardSalesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 5: FARMER KHATA + DEDICATED SIDE/CUSTOM MULTI-YEAR (1-2 YR) REPORT
+         ====================================================================== -->
+    <section id="tab-ledger" class="tab-panel">
+      <div class="split-layout">
+
+        <!-- LEFT COLUMN: FARMER LIFETIME KHATA & AUDIT TRAIL -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title" data-i18n="ledgerHeader">📒 Farmer Lifetime Khata & Audit Trail</div>
+                <div style="font-size:12px; color:var(--text-muted);" data-i18n="ledgerSub">
+                  Multi-month history, payments & tamper-proof edit log.
+                </div>
+              </div>
+              <div style="min-width:220px; width:100%; max-width:280px;">
+                <select id="ledgerFarmerSelect" class="form-control" onchange="renderSelectedFarmerLedger()"></select>
+              </div>
+            </div>
+            <div id="farmerLedgerContent"></div>
           </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label class="form-label">Category (खर्च मद)</label>
-              <select id="expCategory" class="form-control">
-                <option value="Factory Labour / Hamali">Factory Labour / Hamali (मजदूरी)</option>
-                <option value="Empty Bardana Purchase">Empty Bardana Purchase (खाली बारदाना)</option>
-                <option value="Weighbridge / Kanta">Weighbridge / Kanta (धर्मकांटा पर्ची)</option>
-                <option value="Tea / Office / Misc">Tea / Office / Misc (चाय-ऑफिस खर्च)</option>
-              </select>
+
+          <!-- FACTORY OTHER DAILY EXPENSES CARD -->
+          <div class="card no-print">
+            <div class="card-header">
+              <div class="card-title" data-i18n="otherExpHeader">🧾 Factory Daily Other Expenses (अन्य खर्च)</div>
             </div>
-            <div class="form-group">
-              <label class="form-label">Note / Details (विवरण)</label>
-              <input type="text" id="expNote" class="form-control" placeholder="e.g. 200 empty jute bags / labour" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Date</label>
+                <input type="date" id="expDate" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select id="expCategory" class="form-control">
+                  <option value="Factory Labour / Hamali">Factory Labour / Hamali</option>
+                  <option value="Empty Bardana Purchase">Empty Bardana Purchase</option>
+                  <option value="Weighbridge / Kanta">Weighbridge / Kanta</option>
+                  <option value="Tea / Office / Misc">Tea / Office / Misc</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Note</label>
+                <input type="text" id="expNote" class="form-control" placeholder="e.g. Unloading labour" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Amount (₹)</label>
+                <input type="number" id="expAmount" class="form-control" placeholder="1200" />
+              </div>
             </div>
-            <div class="form-group">
-              <label class="form-label">Amount ₹ (रकम)</label>
-              <input type="number" id="expAmount" class="form-control" placeholder="e.g. 1200" />
-            </div>
-            <div class="form-group" style="justify-content:flex-end;">
-              <button class="btn btn-primary" onclick="addOtherExpense()">
-                ➕ Add Expense
-              </button>
+            <div style="margin-top:10px; text-align:right;">
+              <button class="btn btn-cream btn-sm" onclick="addOtherExpense()">➕ Add Factory Expense</button>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- PRINTABLE DAILY CLOSING PDF SHEET -->
-      <div id="printArea">
-        <div class="card" id="dailyClosingSheet" style="border:2px solid var(--text-main);"></div>
+        <!-- RIGHT SIDE COLUMN: DEDICATED 1-DAY / 1-YEAR / 2-YEAR & CUSTOM DATE RANGE REPORT -->
+        <div id="printArea">
+          <div class="card" style="border:2px solid var(--green-primary); background-color:var(--bg-card);">
+            <div class="card-header" style="background:var(--green-soft); margin:-16px -16px 14px; padding:14px 16px; border-radius:10px 10px 0 0;">
+              <div>
+                <div class="card-title" data-i18n="rangeReportTitle">📅 All-Time / 1-2 Year & Daily Closing Report</div>
+                <div style="font-size:12px; color:var(--text-muted);" data-i18n="rangeReportSub">
+                  Pick Today, This Month, 1 Year, 2 Years, or any custom dates to view totals, graph & export PDF/Excel.
+                </div>
+              </div>
+            </div>
+
+            <!-- PRESET RANGE PILLS -->
+            <div class="pill-group no-print" style="margin-bottom:12px;">
+              <button class="pill-btn active" data-range="TODAY" onclick="applyDatePreset('TODAY')">Today (आज)</button>
+              <button class="pill-btn" data-range="MONTH" onclick="applyDatePreset('MONTH')">This Month (महीना)</button>
+              <button class="pill-btn" data-range="1YEAR" onclick="applyDatePreset('1YEAR')">Last 1 Year (1 साल)</button>
+              <button class="pill-btn" data-range="2YEARS" onclick="applyDatePreset('2YEARS')">Last 2 Years (2 साल)</button>
+            </div>
+
+            <!-- CUSTOM FROM / TO DATE PICKERS -->
+            <div class="form-grid no-print" style="margin-bottom:12px;">
+              <div class="form-group">
+                <label class="form-label">From Date (कब से)</label>
+                <input type="date" id="repFromDate" class="form-control" onchange="renderRangeReport()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">To Date (कब तक)</label>
+                <input type="date" id="repToDate" class="form-control" onchange="renderRangeReport()" />
+              </div>
+            </div>
+
+            <!-- EXPORT PDF & EXCEL BUTTONS -->
+            <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              <button class="btn btn-primary btn-sm" onclick="window.print()">
+                🖨️ <span data-i18n="btnPrintRangePdf">Export PDF (Print)</span>
+              </button>
+              <button class="btn btn-amber btn-sm" onclick="exportRangeCsv()">
+                📥 <span data-i18n="btnDownloadExcel">Download Excel (CSV)</span>
+              </button>
+            </div>
+
+            <!-- DYNAMICALLY RENDERED REPORT CONTENT -->
+            <div id="rangeReportBody"></div>
+          </div>
+        </div>
+
       </div>
     </section>
 
   </main>
 
-  <!-- ========================================================================
-       UNIVERSAL MODAL (Set Rate, Edit Entry with Audit Log, Farmer Slip, Vehicle Print, New Trip, Payment)
-       ======================================================================== -->
+  <!-- UNIVERSAL MODAL -->
   <div id="universalModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-stone); padding-bottom:10px; margin-bottom:14px;">
-        <h3 id="modalTitle" style="font-size:17px; font-weight:800; color:var(--green-dark);">Modal Title</h3>
+        <h3 id="modalTitle" style="font-size:16px; font-weight:800; color:var(--green-dark);">Details</h3>
         <button class="btn btn-cream btn-sm" onclick="closeModal()">✕ Close</button>
       </div>
       <div id="modalBody"></div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
+  <!-- TOAST MESSAGE -->
   <div id="toastBox" class="toast"></div>
 
   <script>
@@ -985,122 +1334,146 @@
 
     const I18N = {
       en: {
-        appTitle: "JAI SHREE GANESH — Factory Procurement",
-        appSubtitle: "Direct Farmer Purchase • Own Fleet • Bag Weighing & Ledger",
-        searchPlaceholder: "Search Mobile, Farmer Name, Village, Vehicle No...",
-        resetDemo: "Reset Demo",
-        tabDashboard: "Today's Dashboard",
-        tabWeighing: "Bag Weighing Entry",
-        tabFleet: "Own Fleet & Trip Expense",
-        tabLedger: "Farmer Khata & Audit",
-        tabDailyPdf: "Daily Closing PDF & Expenses",
-        welcomeBanner: "Live Factory Procurement & Fleet Control",
-        btnNewWeighing: "New Bag Weighing Entry",
-        btnNewTrip: "Vehicle Trip & Diesel",
-        btnPrintDailyPdf: "Print Today's Closing PDF",
-        cropBreakdownTitle: "Today's Crop-Wise Summary (फसल अनुसार आज की खरीद)",
-        directFactoryBadge: "100% Direct Factory Inward",
-        recentEntriesTitle: "Farmer Procurement Entries",
-        recentEntriesSub: "Click 'Set Rate' on pending rows, 'Edit' to modify with audit log, or 'WhatsApp Slip' to send receipt.",
+        appTitle: "JAI SHREE GANESH — Agro Factory ERP",
+        appSubtitle: "Direct Farmer Procurement • Own Fleet • Live Inventory • Multi-Year Reports",
+        searchPlaceholder: "Search Farmer Name, Mobile (98290...), Village (Bhiyand), Crop, or Vehicle (RJ55GA6271)...",
+        resetDemo: "Reset",
+        tabDashboard: "Dashboard & Graphs",
+        tabWeighing: "Bag Weighing Slip",
+        tabFleet: "Own Fleet & Diesel",
+        tabInventory: "Godown Inventory",
+        tabLedger: "Khata & 1-2 Yr Reports",
+        mobHome: "Home",
+        mobWeigh: "Weighing",
+        mobFleet: "Fleet",
+        mobStock: "Stock",
+        mobReports: "Khata/PDF",
+        welcomeBanner: "Live Factory Procurement & Movement Graphs",
+        btnNewWeighing: "New Weighing Slip",
+        btnViewStock: "Godown Stock",
+        btnDailyPdf: "Daily Closing PDF",
+        graphsTitle: "📈 Daily Stock Movement & Crop Share Graphs",
+        graphsSub: "Visual comparison of how much Quintals arrived from farmers vs dispatched/sold each day.",
+        chart1Heading: "1. Day-by-Day Inward (Purchase) vs Outward Sale — Quintals",
+        chart2Heading: "2. Crop-Wise Closing Stock & Purchase Value Share",
+        legInward: "Farmer Inward (Arrived)",
+        legOutward: "Factory Outward Sale (Sold)",
+        recentEntriesTitle: "Farmer Purchase Slips",
+        recentEntriesSub: "Tap 'Set Rate' on pending slips, 'Edit' with audit trail, or 'WhatsApp' to share slip.",
         thDate: "Date",
-        thFarmer: "Farmer & Father / Village",
+        thFarmer: "Farmer / Village",
         thMobile: "Mobile",
         thVehicle: "Vehicle",
         thCrop: "Crop",
-        thBags: "Bags (नग)",
-        thNetQtl: "Net Quintal",
+        thBags: "Bags",
+        thNetQtl: "Net Qtl",
         thRate: "Rate (₹/Qtl)",
         thAmount: "Total (₹)",
         thActions: "Actions",
-        weighingHeader: "⚖️ Fast Bag-by-Bag Weighing Register",
-        weighingSub: "Type Mobile Number first to auto-load returning farmer. Press ENTER inside bag boxes to jump fast.",
-        lblMobile: "Farmer Mobile Number * (Unique ID)",
+        weighingHeader: "⚖️ Fast Bag-by-Bag Weighing Slip",
+        weighingSub: "Enter Mobile No. first to auto-load returning farmer. Press Enter/Next inside bag boxes to jump fast.",
+        lblMobile: "Farmer Mobile No. * (Unique ID)",
         lblFarmerName: "Farmer Name *",
         lblFatherName: "Father's Name",
         lblVillage: "Village",
-        lblDate: "Purchase Date",
+        lblDate: "Date",
         lblVehicleSelect: "Own Vehicle / Trip",
         lblCrop: "Crop",
-        lblQuality: "Quality / Moisture Note",
-        bagGridTitle: "Enter Each Bag Weight in KG:",
-        lblBardana: "Deduct Empty Bag:",
-        btnAdd10Bags: "Add 10 Bag Boxes",
-        btnClearBags: "Clear Grid",
+        lblMoisture: "Moisture / Quality Cut %",
+        bagGridTitle: "Bag-by-Bag Weights in KG:",
+        lblBardana: "Bardana:",
         liveBags: "Total Bags (Units)",
         liveNetQtl: "Net Weight (Quintal)",
         lblOptionalRate: "Rate ₹ / Quintal (Optional)",
         chkRatePending: "Rate Pending (Decide Later)",
-        liveTotalAmt: "Total Payable Amount",
-        btnSaveEntry: "Save Purchase Entry",
-        btnSaveAndSlip: "Save & View Farmer WhatsApp Slip",
-        fleetHeader: "🚛 Own Fleet Trip, Diesel & Landed Cost Manager",
-        fleetSub: "Track diesel, driver advance, mileage, factory weighbridge shrinkage & print JAI SHREE GANESH vehicle sheet.",
-        btnCreateTrip: "Add New Vehicle Trip",
-        ledgerHeader: "📒 Farmer Lifetime Khata & Multi-Month Ledger",
-        ledgerSub: "Select any farmer to view all supplies across months/vehicles, record payments, or inspect edit audit logs.",
-        dailyPdfHeader: "📄 Daily Closing Register PDF & Factory Other Expenses",
-        dailyPdfSub: "Automatically combines all farmers, crops, vehicle diesel & factory daily expenses into a 1-click printable PDF.",
-        btnExportPdf: "Print / Save as PDF",
-        addOtherExpTitle: "+ Add Factory Daily Other Expense (Labour, Empty Bags, Tea, Weighbridge)"
+        liveTotalAmt: "Payable Amount",
+        btnSaveEntry: "Save Purchase Slip",
+        btnSaveAndSlip: "Save & WhatsApp Slip",
+        fleetHeader: "🚛 Own Fleet Trips, Diesel & Landed Cost",
+        fleetSub: "Track diesel mileage, driver cash balance, factory weighbridge shrinkage & print JAI SHREE GANESH sheet.",
+        btnCreateTrip: "New Vehicle Trip",
+        invHeader: "🏭 Live Factory Godown Inventory & Outward Sales",
+        invSub: "Real-time stock across all crops: Total Farmer Inward minus Processing Loss & Outward Party Sales.",
+        invAutoBadge: "Auto-Synced with Purchases & Sales",
+        outwardFormTitle: "📤 Record Outward Sale / Factory Dispatch",
+        ledgerHeader: "📒 Farmer Lifetime Khata & Audit Trail",
+        ledgerSub: "Multi-month history, payments & tamper-proof edit log.",
+        otherExpHeader: "🧾 Factory Daily Other Expenses",
+        rangeReportTitle: "📅 All-Time / 1-2 Year & Daily Closing Report",
+        rangeReportSub: "Pick Today, This Month, 1 Year, 2 Years, or any custom dates to view totals, graph & export PDF/Excel.",
+        btnPrintRangePdf: "Export PDF (Print)",
+        btnDownloadExcel: "Download Excel (CSV)"
       },
       hi: {
-        appTitle: "जय श्री गणेश — फैक्ट्री सीधी खरीद एवं फ्लीट ERP",
-        appSubtitle: "सीधी किसान खरीद • अपनी गाड़ियां • बोरी तौल रजिस्टर और खाता",
-        searchPlaceholder: "मोबाइल नंबर, किसान नाम, गाँव या गाड़ी नंबर खोजें...",
-        resetDemo: "डेमो डेटा रीसेट",
-        tabDashboard: "आज का डैशबोर्ड",
-        tabWeighing: "बोरी तौल एंट्री",
-        tabFleet: "अपनी गाड़ी व डीजल खर्च",
-        tabLedger: "किसान खाता व ऑडिट",
-        tabDailyPdf: "डेली क्लोजिंग PDF व खर्च",
-        welcomeBanner: "फैक्ट्री सीधी खरीद और गाड़ी हिसाब कंट्रोल",
-        btnNewWeighing: "नई बोरी तौल एंट्री",
-        btnNewTrip: "गाड़ी ट्रिप व डीजल खर्च",
-        btnPrintDailyPdf: "आज की क्लोजिंग PDF निकालें",
-        cropBreakdownTitle: "फसल अनुसार आज की खरीद (जीरा / मूंगफली टोटल)",
-        directFactoryBadge: "100% सीधी फैक्ट्री आवक",
+        appTitle: "जय श्री गणेश — एग्रो फैक्ट्री ERP",
+        appSubtitle: "सीधी किसान खरीद • अपनी गाड़ी • लाइव इन्वेंटरी • 1-2 साल रिपोर्ट",
+        searchPlaceholder: "किसान नाम, मोबाइल (98290...), गाँव (Bhiyand), फसल या गाड़ी नंबर खोजें...",
+        resetDemo: "रीसेट",
+        tabDashboard: "डैशबोर्ड व ग्राफ",
+        tabWeighing: "बोरी तौल पर्ची",
+        tabFleet: "अपनी गाड़ी व डीजल",
+        tabInventory: "गोदाम इन्वेंटरी",
+        tabLedger: "खाता व 1-2 साल रिपोर्ट",
+        mobHome: "होम",
+        mobWeigh: "तौल पर्ची",
+        mobFleet: "गाड़ी",
+        mobStock: "स्टॉक",
+        mobReports: "खाता/PDF",
+        welcomeBanner: "फैक्ट्री खरीद और स्टॉक आवक-जावक ग्राफ",
+        btnNewWeighing: "नई तौल पर्ची",
+        btnViewStock: "गोदाम स्टॉक",
+        btnDailyPdf: "डेली क्लोजिंग PDF",
+        graphsTitle: "📈 रोज़ाना स्टॉक आवक-जावक और फसल शेयर ग्राफ",
+        graphsSub: "किस दिन कितना क्विंटल माल आया और कितना बिका—साफ़ ग्राफ में देखें।",
+        chart1Heading: "1. दिन के अनुसार खरीद (Inward) बनाम बिक्री (Outward) — क्विंटल",
+        chart2Heading: "2. फसल अनुसार गोदाम स्टॉक और खरीद मूल्य हिस्सा",
+        legInward: "किसान से आया माल (Inward)",
+        legOutward: "फैक्ट्री से बिका माल (Outward)",
         recentEntriesTitle: "किसानों की खरीद पर्चियां",
-        recentEntriesSub: "भाव डालने के लिए 'Set Rate', सुधार के लिए 'Edit' (ऑडिट लॉग सहित) या 'WhatsApp पर्ची' दबाएं।",
+        recentEntriesSub: "भाव डालने के लिए 'Set Rate', सुधार के लिए 'Edit' या 'WhatsApp' पर पर्ची भेजें।",
         thDate: "तारीख",
-        thFarmer: "किसान व पिता का नाम / गाँव",
-        thMobile: "मोबाइल नंबर",
-        thVehicle: "गाड़ी नंबर",
+        thFarmer: "किसान / गाँव",
+        thMobile: "मोबाइल",
+        thVehicle: "गाड़ी",
         thCrop: "फसल",
-        thBags: "नग (बोरी)",
-        thNetQtl: "पक्का क्विंटल",
+        thBags: "नग",
+        thNetQtl: "पक्का क्विं.",
         thRate: "भाव (₹/क्विं.)",
         thAmount: "कुल रकम (₹)",
         thActions: "कार्यवाही",
-        weighingHeader: "⚖️ तेज़ बोरी-दर-बोरी तौल रजिस्टर (कांटा पर्ची)",
-        weighingSub: "पुराने किसान को खोजने के लिए पहले मोबाइल नंबर लिखें। हर बोरी का वजन लिखकर ENTER दबाएं।",
+        weighingHeader: "⚖️ तेज़ बोरी-दर-बोरी तौल पर्ची",
+        weighingSub: "पुराने किसान के लिए पहले मोबाइल नंबर लिखें। हर बोरी का वजन लिखकर Enter दबाएं।",
         lblMobile: "किसान मोबाइल नंबर * (यूनिक ID)",
         lblFarmerName: "किसान का नाम *",
         lblFatherName: "पिता का नाम",
         lblVillage: "गाँव का नाम",
-        lblDate: "खरीद तारीख",
-        lblVehicleSelect: "अपनी गाड़ी / ट्रिप चुनें",
-        lblCrop: "फसल चुनें",
-        lblQuality: "क्वालिटी / नमी रिमार्क",
-        bagGridTitle: "हर एक बोरी का वजन (किलो में) दर्ज करें:",
-        lblBardana: "खाली बारदाना कटौती:",
-        btnAdd10Bags: "10 बॉक्स और जोड़ें",
-        btnClearBags: "ग्रिड खाली करें",
+        lblDate: "तारीख",
+        lblVehicleSelect: "अपनी गाड़ी / ट्रिप",
+        lblCrop: "फसल",
+        lblMoisture: "नमी / क्वालिटी कटौती %",
+        bagGridTitle: "हर बोरी का वजन (किलो में):",
+        lblBardana: "बारदाना:",
         liveBags: "कुल बोरियां (नग)",
         liveNetQtl: "पक्का वजन (क्विंटल)",
         lblOptionalRate: "भाव ₹ / क्विंटल (वैकल्पिक)",
         chkRatePending: "भाव बाकी रखें (बाद में तय होगा)",
-        liveTotalAmt: "कुल देय कीमत (₹)",
+        liveTotalAmt: "देय कुल कीमत (₹)",
         btnSaveEntry: "खरीद पर्ची सेव करें",
-        btnSaveAndSlip: "सेव करें और WhatsApp पर्ची देखें",
-        fleetHeader: "🚛 अपनी गाड़ी ट्रिप, डीजल व असली खरीद लागत",
-        fleetSub: "डीजल, ड्राइवर एडवांस, माइलेज, धर्मकांटा वजन अंतर देखें और JAI SHREE GANESH गाड़ी शीट प्रिंट करें।",
-        btnCreateTrip: "नई गाड़ी ट्रिप जोड़ें",
-        ledgerHeader: "📒 किसान का आजीवन खाता (6 महीने / सभी ट्रिप का इतिहास)",
-        ledgerSub: "किसी भी किसान को चुनकर उसकी पुरानी सभी पर्चियां, पेमेंट और एडिट ऑडिट हिस्ट्री देखें।",
-        dailyPdfHeader: "📄 डेली क्लोजिंग रजिस्टर PDF व फैक्ट्री अदर खर्च",
-        dailyPdfSub: "आज के सभी किसानों, फसलों, गाड़ी डीजल और फैक्ट्री खर्च का पूरा चिट्ठा एक क्लिक में PDF बनाएं।",
-        btnExportPdf: "प्रिंट / PDF सेव करें",
-        addOtherExpTitle: "+ फैक्ट्री का अन्य दैनिक खर्च जोड़ें (मजदूरी, खाली बारदाना, चाय-पानी, धर्मकांटा)"
+        btnSaveAndSlip: "सेव करें और WhatsApp पर्ची",
+        fleetHeader: "🚛 अपनी गाड़ी ट्रिप, डीजल व असली लागत",
+        fleetSub: "डीजल माइलेज, ड्राइवर कैश बैलेंस, धर्मकांटा वजन अंतर देखें और JAI SHREE GANESH शीट प्रिंट करें।",
+        btnCreateTrip: "नई गाड़ी ट्रिप",
+        invHeader: "🏭 लाइव फैक्ट्री गोदाम इन्वेंटरी व बिक्री",
+        invSub: "हर फसल का असली स्टॉक: कुल खरीद माइनस सफाई छीजन और बाहरी बिक्री।",
+        invAutoBadge: "खरीद और बिक्री से ऑटो-अपडेट",
+        outwardFormTitle: "📤 फैक्ट्री से बाहर माल बिक्री / डिस्पैच दर्ज करें",
+        ledgerHeader: "📒 किसान का आजीवन खाता व ऑडिट हिस्ट्री",
+        ledgerSub: "कई महीनों का पूरा इतिहास, पेमेंट और एडिट लॉग।",
+        otherExpHeader: "🧾 फैक्ट्री के अन्य दैनिक खर्च",
+        rangeReportTitle: "📅 ऑल-टाइम / 1-2 साल और डेली क्लोजिंग रिपोर्ट",
+        rangeReportSub: "आज, इस महीने, 1 साल, 2 साल या कोई भी दो तारीखें चुनकर कुल माल, कीमत, ग्राफ और PDF/Excel निकालें।",
+        btnPrintRangePdf: "PDF निकालें (Print)",
+        btnDownloadExcel: "Excel (CSV) डाउनलोड"
       }
     };
 
@@ -1124,263 +1497,413 @@
     }
 
     /* ==========================================================================
-       2. INITIAL REALISTIC SAMPLE DATA (INSPIRED BY USER'S MANDI PHOTOS)
+       2. REALISTIC MULTI-YEAR PRE-LOADED DATA (2025 – 2026)
+       Includes farmers & vehicle numbers from user's uploaded photos
        ========================================================================== */
     const TODAY_STR = new Date().toISOString().split('T')[0];
 
-    function getPastDate(daysAgo) {
+    function getDaysAgo(days) {
       const d = new Date();
-      d.setDate(d.getDate() - daysAgo);
+      d.setDate(d.getDate() - days);
       return d.toISOString().split('T')[0];
     }
 
     const DEFAULT_STATE = {
       trips: [
         {
-          id: "TRIP-101",
+          id: "TRIP-201",
           vehicleNo: "RJ55GA6271",
           driverName: "Rameshwar Bishnoi",
           driverMobile: "9829144510",
-          route: "Bhiyand - Chorimana - Dholiya",
+          route: "Bhiyand - Dholiya - Chorimana",
           date: TODAY_STR,
           startKm: 45120,
-          endKm: 45360,
-          driverAdvance: 10000,
-          dieselLitres: 68,
-          dieselCost: 6120,
-          driverFoodToll: 950,
-          loadingHamali: 1450,
+          endKm: 45365,
+          driverAdvance: 12000,
+          dieselLitres: 72,
+          dieselCost: 6480,
+          driverFoodToll: 1100,
+          loadingHamali: 1650,
           repairOther: 0,
-          factoryWeighbridgeKg: 11218.0
+          factoryWeighbridgeKg: 10940.0
         },
         {
-          id: "TRIP-102",
+          id: "TRIP-202",
           vehicleNo: "RJ04JB5125",
           driverName: "Bhanwarlal Jat",
           driverMobile: "9414288712",
           route: "Ranaram Purawa - Sindhari",
           date: TODAY_STR,
           startKm: 78200,
-          endKm: 78385,
-          driverAdvance: 7000,
-          dieselLitres: 48,
-          dieselCost: 4320,
-          driverFoodToll: 600,
-          loadingHamali: 980,
-          repairOther: 250,
-          factoryWeighbridgeKg: 4295.0
+          endKm: 78390,
+          driverAdvance: 8000,
+          dieselLitres: 50,
+          dieselCost: 4500,
+          driverFoodToll: 650,
+          loadingHamali: 1120,
+          repairOther: 200,
+          factoryWeighbridgeKg: 4290.0
         },
         {
-          id: "TRIP-098",
+          id: "TRIP-185",
           vehicleNo: "RJ15JA1863",
           driverName: "Kishore Singh",
           driverMobile: "9783122901",
-          route: "Chorimana Old Route",
-          date: getPastDate(145),
-          startKm: 31100,
-          endKm: 31310,
-          driverAdvance: 8000,
-          dieselLitres: 55,
-          dieselCost: 4950,
-          driverFoodToll: 700,
-          loadingHamali: 1100,
+          route: "Chorimana - Barmer Road",
+          date: getDaysAgo(3),
+          startKm: 32100,
+          endKm: 32340,
+          driverAdvance: 9000,
+          dieselLitres: 60,
+          dieselCost: 5400,
+          driverFoodToll: 800,
+          loadingHamali: 1300,
           repairOther: 0,
-          factoryWeighbridgeKg: 4980.0
+          factoryWeighbridgeKg: 5480.0
+        },
+        {
+          id: "TRIP-110",
+          vehicleNo: "RJ55GA6271",
+          driverName: "Rameshwar Bishnoi",
+          driverMobile: "9829144510",
+          route: "Dholiya - Bhiyand Old Season",
+          date: getDaysAgo(210), // ~7 months ago (within 1 Year)
+          startKm: 39100,
+          endKm: 39350,
+          driverAdvance: 10000,
+          dieselLitres: 65,
+          dieselCost: 5850,
+          driverFoodToll: 900,
+          loadingHamali: 1400,
+          repairOther: 0,
+          factoryWeighbridgeKg: 6200.0
+        },
+        {
+          id: "TRIP-042",
+          vehicleNo: "RJ04JB5125",
+          driverName: "Bhanwarlal Jat",
+          driverMobile: "9414288712",
+          route: "Purawa - Chawa 2025 Lot",
+          date: getDaysAgo(460), // ~1.3 years ago (within 2 Years)
+          startKm: 61200,
+          endKm: 61460,
+          driverAdvance: 9500,
+          dieselLitres: 62,
+          dieselCost: 5580,
+          driverFoodToll: 850,
+          loadingHamali: 1250,
+          repairOther: 300,
+          factoryWeighbridgeKg: 5890.0
         }
       ],
       farmers: [
         { mobile: "9829054909", name: "Ugamdan Dholiya", father: "S/O Khetadan", village: "Dholiya" },
-        { mobile: "8094282292", name: "Tejaram", father: "S/O Kishanaram", village: "Purawa" },
         { mobile: "9414567810", name: "Ummedsingh", father: "S/O Nathusingh", village: "Bhiyand" },
         { mobile: "9784123490", name: "Langidan", father: "S/O Aasudan", village: "Bhiyand" },
-        { mobile: "9636088123", name: "Ashok Kumar", father: "S/O Ranaram", village: "Purawa" }
+        { mobile: "8094282292", name: "Tejaram", father: "S/O Kishanaram", village: "Purawa" },
+        { mobile: "9636088123", name: "Ashok Kumar", father: "S/O Ranaram", village: "Purawa" },
+        { mobile: "9928411209", name: "Ishararam Doliya", father: "S/O Magaram", village: "Dholiya" },
+        { mobile: "9782345611", name: "Kanwarajsingh", father: "S/O Piraram", village: "Chorimana" }
       ],
       entries: [
+        // TODAY'S ENTRIES
         {
-          id: "ENT-1001",
+          id: "ENT-301",
           date: TODAY_STR,
           mobile: "9829054909",
           farmerName: "Ugamdan Dholiya",
           fatherName: "S/O Khetadan",
           village: "Dholiya",
-          tripId: "TRIP-101",
+          tripId: "TRIP-201",
           vehicleNo: "RJ55GA6271",
           crop: "Jeera",
-          quality: "Bold Dry",
-          bags: [49.5, 50.2, 48.8, 50.0, 49.7, 50.1, 49.4, 50.3, 49.9, 50.1, 49.6, 50.4, 49.8, 50.0, 49.2, 50.5, 49.7, 50.1, 49.5, 50.2, 49.8, 50.0, 49.6, 50.4, 49.9, 50.1, 49.7, 50.3, 49.5, 50.2, 49.8, 50.0, 49.6, 50.4, 49.9, 50.1, 49.7, 50.3],
+          moisturePct: 0,
+          bags: Array(38).fill(49.8),
           bardanaPerBagGrams: 500,
-          grossKg: 1897.4,
-          netKg: 1878.4,
-          netQuintal: 18.784,
-          ratePerQuintal: 24500,
-          totalAmount: 460208,
-          auditLog: [
-            { time: TODAY_STR + " 10:15 AM", action: "Created entry (38 bags, 18.784 Qtl @ ₹24,500)" }
-          ]
+          grossKg: 1892.4,
+          netKg: 1873.4,
+          netQuintal: 18.734,
+          ratePerQuintal: 24600,
+          totalAmount: 460856,
+          auditLog: [{ time: TODAY_STR + " 09:40 AM", action: "Created slip (38 bags, 18.734 Qtl @ ₹24,600)" }]
         },
         {
-          id: "ENT-1002",
+          id: "ENT-302",
           date: TODAY_STR,
           mobile: "9414567810",
           farmerName: "Ummedsingh",
           fatherName: "S/O Nathusingh",
           village: "Bhiyand",
-          tripId: "TRIP-101",
+          tripId: "TRIP-201",
           vehicleNo: "RJ55GA6271",
           crop: "Jeera",
-          quality: "Clean Greenish",
-          bags: Array(59).fill(36.4),
+          moisturePct: 0,
+          bags: Array(59).fill(36.3),
           bardanaPerBagGrams: 500,
-          grossKg: 2147.6,
-          netKg: 2118.1,
-          netQuintal: 21.181,
-          ratePerQuintal: null, // RATE PENDING EXAMPLE
+          grossKg: 2141.7,
+          netKg: 2112.2,
+          netQuintal: 21.122,
+          ratePerQuintal: null, // RATE PENDING
           totalAmount: 0,
-          auditLog: [
-            { time: TODAY_STR + " 11:05 AM", action: "Created entry (59 bags, 21.181 Qtl) — Rate kept Pending" }
-          ]
+          auditLog: [{ time: TODAY_STR + " 10:25 AM", action: "Created slip (59 bags, 21.122 Qtl) — Rate Pending" }]
         },
         {
-          id: "ENT-1003",
+          id: "ENT-303",
           date: TODAY_STR,
           mobile: "9784123490",
           farmerName: "Langidan",
           fatherName: "S/O Aasudan",
           village: "Bhiyand",
-          tripId: "TRIP-101",
+          tripId: "TRIP-201",
           vehicleNo: "RJ55GA6271",
           crop: "Moongfali",
-          quality: "Kata Dry",
-          bags: Array(113).fill(45.2),
+          moisturePct: 0,
+          bags: Array(113).fill(45.1),
           bardanaPerBagGrams: 500,
-          grossKg: 5107.6,
-          netKg: 5051.1,
-          netQuintal: 50.511,
-          ratePerQuintal: 6250,
-          totalAmount: 315694,
-          auditLog: [
-            { time: TODAY_STR + " 11:40 AM", action: "Created entry (113 bags, 50.511 Qtl @ ₹6,250)" }
-          ]
+          grossKg: 5096.3,
+          netKg: 5039.8,
+          netQuintal: 50.398,
+          ratePerQuintal: 6280,
+          totalAmount: 316499,
+          auditLog: [{ time: TODAY_STR + " 11:15 AM", action: "Created slip (113 bags, 50.398 Qtl @ ₹6,280)" }]
         },
         {
-          id: "ENT-1004",
+          id: "ENT-304",
           date: TODAY_STR,
           mobile: "8094282292",
           farmerName: "Tejaram",
           fatherName: "S/O Kishanaram",
           village: "Purawa",
-          tripId: "TRIP-102",
+          tripId: "TRIP-202",
           vehicleNo: "RJ04JB5125",
           crop: "Moongfali",
-          quality: "Purawa",
+          moisturePct: 0,
           bags: [41.5, 42.1, 42.3, 39.8, 40.9, 41.3, 39.9, 40.1, 42.4, 41.3, 39.8, 39.8, 42.1, 41.3, 41.2, 42.6, 38.9, 41.5, 39.2, 41.2, 39.0, 41.6, 41.5, 41.0, 40.6, 41.1, 40.5, 40.8, 42.3, 42.2, 38.3, 41.4, 39.4, 39.9, 41.9, 42.2, 41.1, 40.6, 39.0, 40.6, 42.0, 41.4, 38.2, 40.2, 41.0, 42.4, 42.6, 41.4, 41.4, 41.1, 40.4],
           bardanaPerBagGrams: 500,
           grossKg: 2088.6,
           netKg: 2063.1,
           netQuintal: 20.631,
-          ratePerQuintal: 6180,
-          totalAmount: 127500,
-          auditLog: [
-            { time: TODAY_STR + " 12:05 PM", action: "Created entry (51 bags, 20.631 Qtl @ ₹6,180)" }
-          ]
+          ratePerQuintal: 6190,
+          totalAmount: 127706,
+          auditLog: [{ time: TODAY_STR + " 11:50 AM", action: "Created slip (51 bags, 20.631 Qtl @ ₹6,190)" }]
         },
         {
-          id: "ENT-1005",
+          id: "ENT-305",
           date: TODAY_STR,
           mobile: "9636088123",
           farmerName: "Ashok Kumar",
           fatherName: "S/O Ranaram",
           village: "Purawa",
-          tripId: "TRIP-102",
+          tripId: "TRIP-202",
           vehicleNo: "RJ04JB5125",
           crop: "Moongfali",
-          quality: "Kata",
-          bags: Array(55).fill(41.2),
+          moisturePct: 0,
+          bags: Array(55).fill(41.1),
           bardanaPerBagGrams: 500,
-          grossKg: 2266.0,
-          netKg: 2238.5,
-          netQuintal: 22.385,
-          ratePerQuintal: null, // RATE PENDING EXAMPLE
+          grossKg: 2260.5,
+          netKg: 2233.0,
+          netQuintal: 22.330,
+          ratePerQuintal: null, // RATE PENDING
           totalAmount: 0,
-          auditLog: [
-            { time: TODAY_STR + " 12:12 PM", action: "Created entry (55 bags, 22.385 Qtl) — Rate kept Pending" }
-          ]
+          auditLog: [{ time: TODAY_STR + " 12:15 PM", action: "Created slip (55 bags, 22.330 Qtl) — Rate Pending" }]
+        },
+        // RECENT DAYS (FOR 7-DAY GRAPH)
+        {
+          id: "ENT-290",
+          date: getDaysAgo(1),
+          mobile: "9928411209",
+          farmerName: "Ishararam Doliya",
+          fatherName: "S/O Magaram",
+          village: "Dholiya",
+          tripId: "TRIP-201",
+          vehicleNo: "RJ55GA6271",
+          crop: "Jeera",
+          moisturePct: 0,
+          bags: Array(43).fill(50.2),
+          bardanaPerBagGrams: 500,
+          grossKg: 2158.6,
+          netKg: 2137.1,
+          netQuintal: 21.371,
+          ratePerQuintal: 24400,
+          totalAmount: 521452,
+          auditLog: [{ time: getDaysAgo(1) + " 03:20 PM", action: "Created slip (43 bags, 21.371 Qtl @ ₹24,400)" }]
         },
         {
-          id: "ENT-0912",
-          date: getPastDate(145),
+          id: "ENT-284",
+          date: getDaysAgo(2),
+          mobile: "9782345611",
+          farmerName: "Kanwarajsingh",
+          fatherName: "S/O Piraram",
+          village: "Chorimana",
+          tripId: "TRIP-185",
+          vehicleNo: "RJ15JA1863",
+          crop: "Isabgol",
+          moisturePct: 0,
+          bags: Array(39).fill(42.2),
+          bardanaPerBagGrams: 500,
+          grossKg: 1645.8,
+          netKg: 1626.3,
+          netQuintal: 16.263,
+          ratePerQuintal: 13800,
+          totalAmount: 224429,
+          auditLog: [{ time: getDaysAgo(2) + " 02:10 PM", action: "Created slip (39 bags, 16.263 Qtl @ ₹13,800)" }]
+        },
+        {
+          id: "ENT-275",
+          date: getDaysAgo(4),
           mobile: "9829054909",
           farmerName: "Ugamdan Dholiya",
           fatherName: "S/O Khetadan",
           village: "Dholiya",
-          tripId: "TRIP-098",
+          tripId: "TRIP-185",
           vehicleNo: "RJ15JA1863",
-          crop: "Jeera",
-          quality: "Old Season Lot",
-          bags: Array(40).fill(50.0),
+          crop: "Moongfali",
+          moisturePct: 0,
+          bags: Array(80).fill(44.5),
           bardanaPerBagGrams: 500,
-          grossKg: 2000.0,
-          netKg: 1980.0,
-          netQuintal: 19.800,
-          ratePerQuintal: 23800,
-          totalAmount: 471240,
-          auditLog: [
-            { time: getPastDate(145) + " 04:30 PM", action: "Historical entry (40 bags, 19.800 Qtl @ ₹23,800)" }
-          ]
+          grossKg: 3560.0,
+          netKg: 3520.0,
+          netQuintal: 35.200,
+          ratePerQuintal: 6150,
+          totalAmount: 216480,
+          auditLog: [{ time: getDaysAgo(4) + " 04:00 PM", action: "Created slip (80 bags, 35.200 Qtl @ ₹6,150)" }]
+        },
+        // HISTORICAL 1-YEAR & 2-YEAR ENTRIES
+        {
+          id: "ENT-150",
+          date: getDaysAgo(210),
+          mobile: "9829054909",
+          farmerName: "Ugamdan Dholiya",
+          fatherName: "S/O Khetadan",
+          village: "Dholiya",
+          tripId: "TRIP-110",
+          vehicleNo: "RJ55GA6271",
+          crop: "Jeera",
+          moisturePct: 0,
+          bags: Array(125).fill(50.0),
+          bardanaPerBagGrams: 500,
+          grossKg: 6250.0,
+          netKg: 6187.5,
+          netQuintal: 61.875,
+          ratePerQuintal: 23900,
+          totalAmount: 1478813,
+          auditLog: [{ time: getDaysAgo(210) + " 05:00 PM", action: "Historical Season Lot (125 bags @ ₹23,900)" }]
+        },
+        {
+          id: "ENT-088",
+          date: getDaysAgo(460),
+          mobile: "8094282292",
+          farmerName: "Tejaram",
+          fatherName: "S/O Kishanaram",
+          village: "Purawa",
+          tripId: "TRIP-042",
+          vehicleNo: "RJ04JB5125",
+          crop: "Moongfali",
+          moisturePct: 0,
+          bags: Array(140).fill(42.5),
+          bardanaPerBagGrams: 500,
+          grossKg: 5950.0,
+          netKg: 5880.0,
+          netQuintal: 58.800,
+          ratePerQuintal: 5950,
+          totalAmount: 349860,
+          auditLog: [{ time: getDaysAgo(460) + " 01:30 PM", action: "2025 Season Lot (140 bags @ ₹5,950)" }]
+        }
+      ],
+      outwardSales: [
+        {
+          id: "OUT-501",
+          date: TODAY_STR,
+          partyName: "Unjha Export House Pvt Ltd",
+          crop: "Jeera",
+          soldQuintals: 25.00,
+          cleaningLossQtl: 0.85,
+          saleRate: 26400,
+          totalSaleValue: 660000
+        },
+        {
+          id: "OUT-502",
+          date: getDaysAgo(1),
+          partyName: "Bikaner Oil & Groundnut Mills",
+          crop: "Moongfali",
+          soldQuintals: 40.00,
+          cleaningLossQtl: 1.20,
+          saleRate: 6750,
+          totalSaleValue: 270000
+        },
+        {
+          id: "OUT-503",
+          date: getDaysAgo(3),
+          partyName: "Jodhpur Agro Traders",
+          crop: "Jeera",
+          soldQuintals: 30.00,
+          cleaningLossQtl: 1.10,
+          saleRate: 25900,
+          totalSaleValue: 777000
+        },
+        {
+          id: "OUT-504",
+          date: getDaysAgo(200),
+          partyName: "Unjha Spice Mandi Dispatch",
+          crop: "Jeera",
+          soldQuintals: 55.00,
+          cleaningLossQtl: 1.90,
+          saleRate: 25500,
+          totalSaleValue: 1402500
         }
       ],
       payments: [
         {
-          id: "PAY-501",
-          date: getPastDate(140),
+          id: "PAY-701",
+          date: getDaysAgo(205),
           mobile: "9829054909",
-          mode: "RTGS / Bank Transfer",
-          amount: 471240,
-          note: "Full settlement of old Jeera bill"
+          mode: "RTGS Bank Transfer",
+          amount: 1478813,
+          note: "Full settlement of 2025-26 Jeera lot"
         },
         {
-          id: "PAY-502",
+          id: "PAY-702",
           date: TODAY_STR,
           mobile: "9829054909",
-          mode: "Cash Advance in Field",
-          amount: 100000,
-          note: "Paid via driver Rameshwar"
+          mode: "Cash Field Advance",
+          amount: 150000,
+          note: "Advance given via driver Rameshwar"
         },
         {
-          id: "PAY-503",
+          id: "PAY-703",
           date: TODAY_STR,
           mobile: "9784123490",
-          mode: "UPI / NEFT",
+          mode: "NEFT / UPI",
           amount: 200000,
           note: "Part payment against Moongfali"
         }
       ],
       otherExpenses: [
         {
-          id: "EXP-01",
+          id: "EXP-11",
           date: TODAY_STR,
           category: "Factory Labour / Hamali",
           note: "Unloading 2 vehicles at factory godown",
-          amount: 2200
+          amount: 2400
         },
         {
-          id: "EXP-02",
+          id: "EXP-12",
           date: TODAY_STR,
           category: "Empty Bardana Purchase",
           note: "150 new jute bags bundle",
           amount: 4500
         },
         {
-          id: "EXP-03",
-          date: TODAY_STR,
-          category: "Tea / Office / Misc",
-          note: "Farmer tea, snacks & kanta slip stationery",
-          amount: 480
+          id: "EXP-13",
+          date: getDaysAgo(2),
+          category: "Weighbridge / Kanta",
+          note: "Dharmakanta calibration & slips",
+          amount: 650
         }
       ]
     };
 
-    const STORAGE_KEY = "jsg_agro_procurement_erp_v1";
+    const STORAGE_KEY = "jsg_agro_mobile_erp_v2";
     let appState = loadState();
 
     function loadState() {
@@ -1388,7 +1911,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
       } catch (e) {
-        console.error("Storage load error", e);
+        console.error(e);
       }
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
@@ -1397,7 +1920,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
-        console.error("Storage save error", e);
+        console.error(e);
       }
     }
 
@@ -1405,17 +1928,24 @@
       appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       saveState();
       renderAll();
-      showToast("Demo data restored with sample farmers, trips & entries!");
+      showToast("Demo data restored (including 1-Yr & 2-Yr records)!");
     }
 
     /* ==========================================================================
-       3. NAVIGATION & UTILITIES
+       3. NAVIGATION & HELPERS
        ========================================================================== */
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.mob-nav-btn').forEach(b => b.classList.remove('active'));
+
       document.getElementById('tab-' + tabName).classList.add('active');
-      document.querySelector(`.nav-tab[data-tab="${tabName}"]`).classList.add('active');
+      const dBtn = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
+      if (dBtn) dBtn.classList.add('active');
+      const mBtn = document.querySelector(`.mob-nav-btn[data-tab="${tabName}"]`);
+      if (mBtn) mBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       renderAll();
     }
 
@@ -1442,13 +1972,15 @@
     }
 
     /* ==========================================================================
-       4. GLOBAL SEARCH (Mobile, Farmer Name, Village, Vehicle, Crop)
+       4. ALWAYS-VISIBLE PROMINENT GLOBAL SEARCH BAR
        ========================================================================== */
     const searchInput = document.getElementById('globalSearchInput');
     const searchDropdown = document.getElementById('globalSearchDropdown');
+    const searchClearBtn = document.getElementById('searchClearBtn');
 
     searchInput.addEventListener('input', function () {
       const q = this.value.trim().toLowerCase();
+      searchClearBtn.classList.toggle('visible', q.length > 0);
       if (!q) {
         searchDropdown.classList.remove('active');
         return;
@@ -1456,7 +1988,7 @@
 
       const matches = [];
 
-      // Search Farmers
+      // 1. Search Farmers
       appState.farmers.forEach(f => {
         if (
           f.mobile.includes(q) ||
@@ -1464,16 +1996,37 @@
           (f.village && f.village.toLowerCase().includes(q)) ||
           (f.father && f.father.toLowerCase().includes(q))
         ) {
+          const count = appState.entries.filter(e => e.mobile === f.mobile).length;
           matches.push({
-            type: 'FARMER',
-            label: `👨‍🌾 ${f.name} (${f.father || ''}) — ${f.village}`,
-            sub: `Mobile: ${f.mobile} • Click to open Full Khata & Edit`,
-            mobile: f.mobile
+            type: 'KHATA',
+            title: `👨‍🌾 ${f.name} (${f.father || ''})`,
+            sub: `Village: ${f.village || 'N/A'} • Mobile: ${f.mobile} • ${count} Purchase Slips`,
+            action: () => {
+              switchTab('ledger');
+              document.getElementById('ledgerFarmerSelect').value = f.mobile;
+              renderSelectedFarmerLedger();
+            }
           });
         }
       });
 
-      // Search Vehicles / Trips
+      // 2. Search Purchase Slips by Crop, Date, or Slip ID
+      appState.entries.forEach(e => {
+        if (
+          e.id.toLowerCase().includes(q) ||
+          e.crop.toLowerCase().includes(q) ||
+          e.date.includes(q)
+        ) {
+          matches.push({
+            type: 'SLIP',
+            title: `⚖️ ${e.farmerName} — ${e.crop} (${e.netQuintal.toFixed(2)} Qtl)`,
+            sub: `Date: ${e.date} • Vehicle: ${e.vehicleNo} • ${e.ratePerQuintal ? '₹' + e.ratePerQuintal + '/Qtl' : 'Rate Pending'}`,
+            action: () => openEditEntryModal(e.id)
+          });
+        }
+      });
+
+      // 3. Search Own Fleet Vehicles / Trips
       appState.trips.forEach(t => {
         if (
           t.vehicleNo.toLowerCase().includes(q) ||
@@ -1481,128 +2034,209 @@
           t.route.toLowerCase().includes(q)
         ) {
           matches.push({
-            type: 'TRIP',
-            label: `🚛 Vehicle ${t.vehicleNo} (${t.driverName})`,
+            type: 'VEHICLE',
+            title: `🚛 ${t.vehicleNo} — Driver: ${t.driverName}`,
             sub: `Date: ${t.date} • Route: ${t.route}`,
-            tripId: t.id
+            action: () => switchTab('fleet')
           });
         }
       });
 
       if (matches.length === 0) {
-        searchDropdown.innerHTML = `<div class="search-item" style="color:var(--text-muted);">No matching farmer, mobile, or vehicle found.</div>`;
+        searchDropdown.innerHTML = `<div class="search-item" style="color:var(--text-muted);">No matching farmer, mobile, crop, or vehicle found.</div>`;
       } else {
-        searchDropdown.innerHTML = matches.map(m => `
-          <div class="search-item" onclick="handleSearchSelect('${m.type}', '${m.mobile || m.tripId}')">
+        searchDropdown.innerHTML = matches.slice(0, 12).map((m, idx) => `
+          <div class="search-item" data-search-idx="${idx}">
             <div>
-              <div style="font-weight:700; font-size:13px; color:var(--green-dark);">${m.label}</div>
-              <div style="font-size:11px; color:var(--text-muted);">${m.sub}</div>
+              <div style="font-weight:800; font-size:14px; color:var(--green-dark);">${m.title}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${m.sub}</div>
             </div>
             <span class="badge badge-cream">${m.type}</span>
           </div>
         `).join('');
+
+        searchDropdown.querySelectorAll('.search-item[data-search-idx]').forEach(el => {
+          const i = parseInt(el.getAttribute('data-search-idx'), 10);
+          el.addEventListener('click', () => {
+            clearGlobalSearch();
+            matches[i].action();
+          });
+        });
       }
+
       searchDropdown.classList.add('active');
     });
 
+    function clearGlobalSearch() {
+      searchInput.value = '';
+      searchClearBtn.classList.remove('visible');
+      searchDropdown.classList.remove('active');
+    }
+
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.global-search-wrap')) {
+      if (!e.target.closest('.topbar-search-row')) {
         searchDropdown.classList.remove('active');
       }
     });
 
-    function handleSearchSelect(type, id) {
-      searchDropdown.classList.remove('active');
-      searchInput.value = '';
-      if (type === 'FARMER') {
-        switchTab('ledger');
-        document.getElementById('ledgerFarmerSelect').value = id;
-        renderSelectedFarmerLedger();
-      } else if (type === 'TRIP') {
-        switchTab('fleet');
-      }
+    /* ==========================================================================
+       5. DASHBOARD, OFFLINE SVG MOVEMENT GRAPH & CROP SHARE VISUALS
+       ========================================================================== */
+    let dashboardChartDays = 7;
+    let dashTableFilter = 'TODAY';
+
+    function setDashboardChartDays(days) {
+      dashboardChartDays = days;
+      document.getElementById('chartRange7').classList.toggle('active', days === 7);
+      document.getElementById('chartRange14').classList.toggle('active', days === 14);
+      renderDashboardCharts();
     }
 
-    /* ==========================================================================
-       5. TAB 1: DASHBOARD RENDERING
-       ========================================================================== */
+    function setDashFilter(mode) {
+      dashTableFilter = mode;
+      document.getElementById('dashPillToday').classList.toggle('active', mode === 'TODAY');
+      document.getElementById('dashPill7').classList.toggle('active', mode === '7DAYS');
+      document.getElementById('dashPillAll').classList.toggle('active', mode === 'ALL');
+      renderDashboardTable();
+    }
+
     function renderDashboard() {
-      document.getElementById('dashboardDateLabel').textContent = `Today: ${TODAY_STR} • Direct Factory Gate & Field Operations`;
+      document.getElementById('dashboardDateLabel').textContent = `Today: ${TODAY_STR} • Direct Farm-to-Factory Control`;
 
       const todayEntries = appState.entries.filter(e => e.date === TODAY_STR);
       const totalQtlToday = todayEntries.reduce((s, e) => s + e.netQuintal, 0);
       const totalBagsToday = todayEntries.reduce((s, e) => s + e.bags.length, 0);
-      const pricedValueToday = todayEntries.reduce((s, e) => s + (e.ratePerQuintal ? e.totalAmount : 0), 0);
-      const unpricedEntries = todayEntries.filter(e => !e.ratePerQuintal);
-      const unpricedQtl = unpricedEntries.reduce((s, e) => s + e.netQuintal, 0);
+      const pricedValToday = todayEntries.reduce((s, e) => s + (e.ratePerQuintal ? e.totalAmount : 0), 0);
+      const pendingSlipsToday = todayEntries.filter(e => !e.ratePerQuintal);
+      const pendingQtlToday = pendingSlipsToday.reduce((s, e) => s + e.netQuintal, 0);
 
-      const todayTrips = appState.trips.filter(t => t.date === TODAY_STR);
-      const tripExpToday = todayTrips.reduce((s, t) => s + t.dieselCost + t.driverFoodToll + t.loadingHamali + t.repairOther, 0);
-      const otherExpToday = appState.otherExpenses.filter(x => x.date === TODAY_STR).reduce((s, x) => s + x.amount, 0);
-      const totalExpenseToday = tripExpToday + otherExpToday;
+      const tripExpToday = appState.trips
+        .filter(t => t.date === TODAY_STR)
+        .reduce((s, t) => s + t.dieselCost + t.driverFoodToll + t.loadingHamali + t.repairOther, 0);
+      const otherExpToday = appState.otherExpenses
+        .filter(x => x.date === TODAY_STR)
+        .reduce((s, x) => s + x.amount, 0);
 
-      // KPI Cards
       document.getElementById('dashboardKpis').innerHTML = `
         <div class="kpi-card highlight-green">
-          <div class="kpi-label">Today's Total Procurement</div>
-          <div class="kpi-value">${totalQtlToday.toFixed(3)} Qtl</div>
-          <div class="kpi-sub">${todayEntries.length} Farmers • ${totalBagsToday} Total Bags (नग)</div>
+          <div class="kpi-label">Today's Total Inward</div>
+          <div class="kpi-value">${totalQtlToday.toFixed(2)} Qtl</div>
+          <div class="kpi-sub">${todayEntries.length} Farmers • ${totalBagsToday} Bags (नग)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Today's Priced Purchase Value</div>
-          <div class="kpi-value">${formatINR(pricedValueToday)}</div>
-          <div class="kpi-sub">Confirmed billed stock value today</div>
+          <div class="kpi-label">Today's Billed Value</div>
+          <div class="kpi-value">${formatINR(pricedValToday)}</div>
+          <div class="kpi-sub">Confirmed rate slips today</div>
         </div>
         <div class="kpi-card highlight-amber">
-          <div class="kpi-label">Pending Rate Stock (भाव बाकी)</div>
-          <div class="kpi-value">${unpricedQtl.toFixed(3)} Qtl</div>
-          <div class="kpi-sub">${unpricedEntries.length} Farmer slips awaiting rate entry</div>
+          <div class="kpi-label">Pending Rate Stock</div>
+          <div class="kpi-value">${pendingQtlToday.toFixed(2)} Qtl</div>
+          <div class="kpi-sub">${pendingSlipsToday.length} slips awaiting rate</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Today's Fleet & Factory Expense</div>
-          <div class="kpi-value">${formatINR(totalExpenseToday)}</div>
-          <div class="kpi-sub">Diesel/Trips: ${formatINR(tripExpToday)} • Factory: ${formatINR(otherExpToday)}</div>
+        <div class="kpi-card highlight-cream">
+          <div class="kpi-label">Today's Fleet & Factory Exp.</div>
+          <div class="kpi-value">${formatINR(tripExpToday + otherExpToday)}</div>
+          <div class="kpi-sub">Fleet: ${formatINR(tripExpToday)} • Factory: ${formatINR(otherExpToday)}</div>
         </div>
       `;
 
-      // Crop Breakdown Today
-      const crops = ["Jeera", "Moongfali", "Isabgol", "Mustard"];
-      const cropHtml = crops.map(cropName => {
-        const list = todayEntries.filter(e => e.crop === cropName);
-        if (list.length === 0) return '';
-        const qtl = list.reduce((s, e) => s + e.netQuintal, 0);
-        const bags = list.reduce((s, e) => s + e.bags.length, 0);
-        const val = list.reduce((s, e) => s + (e.ratePerQuintal ? e.totalAmount : 0), 0);
-        const pend = list.filter(e => !e.ratePerQuintal).length;
+      renderDashboardCharts();
+      renderDashboardTable();
+    }
+
+    function renderDashboardCharts() {
+      // 1. Build day-by-day Inward vs Outward array
+      const daysArr = [];
+      for (let i = dashboardChartDays - 1; i >= 0; i--) {
+        const dStr = getDaysAgo(i);
+        const inward = appState.entries
+          .filter(e => e.date === dStr)
+          .reduce((s, e) => s + e.netQuintal, 0);
+        const outward = appState.outwardSales
+          .filter(o => o.date === dStr)
+          .reduce((s, o) => s + o.soldQuintals, 0);
+        daysArr.push({
+          label: dStr.slice(5), // MM-DD
+          inward: Number(inward.toFixed(1)),
+          outward: Number(outward.toFixed(1))
+        });
+      }
+
+      const maxVal = Math.max(20, ...daysArr.map(d => Math.max(d.inward, d.outward)));
+      const svgW = Math.max(360, daysArr.length * 52);
+      const svgH = 185;
+      const chartBottom = 148;
+      const chartTop = 22;
+      const usableH = chartBottom - chartTop;
+
+      let barsSvg = '';
+      daysArr.forEach((d, idx) => {
+        const xBase = 24 + idx * 48;
+        const inH = (d.inward / maxVal) * usableH;
+        const outH = (d.outward / maxVal) * usableH;
+
+        barsSvg += `
+          <g>
+            <!-- Inward Bar (Sage Green) -->
+            <rect x="${xBase}" y="${chartBottom - inH}" width="16" height="${Math.max(2, inH)}" rx="3" fill="#2D6A4F" />
+            ${d.inward > 0 ? `<text x="${xBase + 8}" y="${chartBottom - inH - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#1B4332">${d.inward}</text>` : ''}
+            <!-- Outward Bar (Warm Amber) -->
+            <rect x="${xBase + 18}" y="${chartBottom - outH}" width="16" height="${Math.max(2, outH)}" rx="3" fill="#C87D32" />
+            ${d.outward > 0 ? `<text x="${xBase + 26}" y="${chartBottom - outH - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#9A3412">${d.outward}</text>` : ''}
+            <!-- Date Label -->
+            <text x="${xBase + 17}" y="${chartBottom + 16}" text-anchor="middle" font-size="10" font-weight="700" fill="#57534E">${d.label}</text>
+          </g>
+        `;
+      });
+
+      document.getElementById('movementSvgChart').innerHTML = `
+        <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="display:block;">
+          <line x1="16" y1="${chartBottom}" x2="${svgW - 10}" y2="${chartBottom}" stroke="#C9C1B4" stroke-width="1.5" />
+          ${barsSvg}
+        </svg>
+      `;
+
+      // 2. Crop-Wise Closing Stock & Value Bars (Horizontal Visual)
+      const stockStats = computeCropInventoryStats();
+      const totalClosingQtl = Math.max(1, stockStats.reduce((s, c) => s + Math.max(0, c.closingQtl), 0));
+
+      document.getElementById('cropShareVisual').innerHTML = stockStats.map(c => {
+        const pct = Math.min(100, Math.round((Math.max(0, c.closingQtl) / totalClosingQtl) * 100));
         return `
-          <div class="kpi-card" style="background:var(--bg-page);">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="kpi-label" style="color:var(--green-dark); font-size:14px;">🌱 ${cropName}</span>
-              <span class="badge badge-cream">${bags} Bags</span>
+          <div style="margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;">
+              <span style="color:var(--green-dark);">🌱 ${c.crop}</span>
+              <span>${c.closingQtl.toFixed(2)} Qtl in Godown (${pct}%) • Est. ${formatINR(c.estValue)}</span>
             </div>
-            <div class="kpi-value" style="font-size:21px; margin-top:4px;">${qtl.toFixed(3)} Qtl</div>
-            <div class="kpi-sub">Billed: <strong>${formatINR(val)}</strong> ${pend > 0 ? `• <span style="color:var(--amber-primary); font-weight:700;">${pend} Rate Pending</span>` : ''}</div>
+            <div style="width:100%; height:14px; background:var(--bg-cream); border-radius:999px; overflow:hidden; border:1px solid var(--border-stone);">
+              <div style="width:${pct}%; height:100%; background:var(--green-primary); border-radius:999px;"></div>
+            </div>
           </div>
         `;
       }).join('');
-      document.getElementById('cropSummaryGrid').innerHTML = cropHtml || `<div style="color:var(--text-muted);">No entries recorded for today yet.</div>`;
+    }
 
-      // Table rows
-      const filterMode = document.getElementById('dashDateFilter').value;
-      const rows = filterMode === 'TODAY' ? todayEntries : appState.entries;
+    function renderDashboardTable() {
+      let rows = appState.entries;
+      if (dashTableFilter === 'TODAY') {
+        rows = rows.filter(e => e.date === TODAY_STR);
+      } else if (dashTableFilter === '7DAYS') {
+        const cutoff = getDaysAgo(7);
+        rows = rows.filter(e => e.date >= cutoff);
+      }
 
-      document.getElementById('dashboardTableBody').innerHTML = rows.map(e => `
+      document.getElementById('dashboardTableBody').innerHTML = rows.length ? rows.map(e => `
         <tr>
           <td><strong>${e.date}</strong></td>
           <td>
-            <div style="font-weight:700; color:var(--green-dark);">${e.farmerName}</div>
+            <div style="font-weight:800; color:var(--green-dark);">${e.farmerName}</div>
             <div style="font-size:11px; color:var(--text-muted);">${e.fatherName || ''} • ${e.village || ''}</div>
           </td>
           <td><span class="badge badge-cream">${e.mobile}</span></td>
           <td><strong>${e.vehicleNo}</strong></td>
           <td><span class="badge badge-green">${e.crop}</span></td>
           <td><strong>${e.bags.length}</strong></td>
-          <td><strong>${e.netQuintal.toFixed(3)}</strong> <span style="font-size:11px; color:var(--text-muted);">(${e.netKg.toFixed(1)} kg)</span></td>
+          <td><strong>${e.netQuintal.toFixed(3)}</strong></td>
           <td>
             ${e.ratePerQuintal
               ? `<strong>₹ ${e.ratePerQuintal.toLocaleString('en-IN')}</strong>`
@@ -1612,28 +2246,21 @@
           <td>
             ${e.ratePerQuintal
               ? `<strong style="color:var(--green-dark);">${formatINR(e.totalAmount)}</strong>`
-              : `<span class="badge badge-amber">Rate Pending</span>`
+              : `<span class="badge badge-amber">Pending</span>`
             }
           </td>
           <td>
             <div style="display:flex; gap:5px; flex-wrap:wrap;">
               <button class="btn btn-cream btn-sm" onclick="openEditEntryModal('${e.id}')">✏️ Edit</button>
               <button class="btn btn-outline btn-sm" onclick="openFarmerSlipModal('${e.id}')">📲 Slip</button>
-              <button class="btn btn-cream btn-sm" onclick="openFarmerKhataFromDash('${e.mobile}')">📒 Khata</button>
             </div>
           </td>
         </tr>
-      `).join('');
-    }
-
-    function openFarmerKhataFromDash(mobile) {
-      switchTab('ledger');
-      document.getElementById('ledgerFarmerSelect').value = mobile;
-      renderSelectedFarmerLedger();
+      `).join('') : `<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:18px;">No slips found for this filter.</td></tr>`;
     }
 
     /* ==========================================================================
-       6. TAB 2: FAST BAG-BY-BAG WEIGHING ENTRY
+       6. FAST BAG-BY-BAG WEIGHING ENTRY
        ========================================================================== */
     let bagBoxCount = 30;
 
@@ -1660,6 +2287,7 @@
             <span>Bag #${i + 1}</span>
             <input
               type="number"
+              inputmode="decimal"
               step="0.1"
               class="bag-input"
               data-bag-idx="${i}"
@@ -1727,17 +2355,16 @@
         document.getElementById('wName').value = existing.name;
         document.getElementById('wFather').value = existing.father || '';
         document.getElementById('wVillage').value = existing.village || '';
-
         const pastEntries = appState.entries.filter(e => e.mobile === clean);
         const pastQtl = pastEntries.reduce((s, e) => s + e.netQuintal, 0);
         alertBox.innerHTML = `
           <span class="badge badge-green" style="font-size:12px; padding:6px 12px;">
-            ✓ Returning Farmer Found! (${pastEntries.length} past entries • ${pastQtl.toFixed(2)} Qtl supplied)
+            ✓ Returning Farmer! (${pastEntries.length} past visits • ${pastQtl.toFixed(2)} Qtl supplied)
           </span>
         `;
       } else {
         alertBox.innerHTML = clean.length >= 10
-          ? `<span class="badge badge-amber">New Farmer — Will be auto-saved to Khata</span>`
+          ? `<span class="badge badge-amber">New Farmer — Will auto-save to Khata</span>`
           : '';
       }
     }
@@ -1745,12 +2372,8 @@
     function toggleRatePendingInput() {
       const chk = document.getElementById('wRatePendingCheck').checked;
       const rateInp = document.getElementById('wRate');
-      if (chk) {
-        rateInp.value = '';
-        rateInp.disabled = true;
-      } else {
-        rateInp.disabled = false;
-      }
+      rateInp.disabled = chk;
+      if (chk) rateInp.value = '';
       recalculateWeighing();
     }
 
@@ -1760,8 +2383,12 @@
       const grossKg = bags.reduce((s, w) => s + w, 0);
       const deductOn = document.getElementById('wBardanaToggle').checked;
       const gramsPerBag = parseFloat(document.getElementById('wBardanaGrams').value) || 0;
-      const totalBardanaKg = deductOn ? (count * gramsPerBag) / 1000 : 0;
-      const netKg = Math.max(0, grossKg - totalBardanaKg);
+      const bardanaKg = deductOn ? (count * gramsPerBag) / 1000 : 0;
+
+      const afterBardanaKg = Math.max(0, grossKg - bardanaKg);
+      const moisturePct = parseFloat(document.getElementById('wMoisturePct').value) || 0;
+      const moistureCutKg = afterBardanaKg * (moisturePct / 100);
+      const netKg = Math.max(0, afterBardanaKg - moistureCutKg);
       const netQuintal = netKg / 100;
 
       const rateVal = parseFloat(document.getElementById('wRate').value);
@@ -1769,13 +2396,13 @@
       const totalAmount = hasRate ? Math.round(netQuintal * rateVal) : 0;
 
       document.getElementById('liveTotalBags').textContent = count;
-      document.getElementById('liveGrossSub').textContent = `Gross: ${grossKg.toFixed(2)} KG • Bardana: -${totalBardanaKg.toFixed(2)} KG`;
+      document.getElementById('liveGrossSub').textContent = `Gross: ${grossKg.toFixed(1)} kg • Cuts: -${(bardanaKg + moistureCutKg).toFixed(1)} kg`;
       document.getElementById('liveNetQuintal').textContent = `${netQuintal.toFixed(3)} Qtl`;
       document.getElementById('liveNetKgSub').textContent = `${netKg.toFixed(2)} Net KG`;
       document.getElementById('liveTotalAmount').textContent = hasRate ? formatINR(totalAmount) : "Pending";
       document.getElementById('liveRateStatusSub').textContent = hasRate
-        ? `@ ₹ ${rateVal.toLocaleString('en-IN')} / Quintal`
-        : "Saved as 'Rate Pending' (Update anytime later)";
+        ? `@ ₹ ${rateVal.toLocaleString('en-IN')} / Qtl`
+        : "Saved as 'Rate Pending'";
     }
 
     function saveWeighingEntry(openSlipAfter) {
@@ -1786,7 +2413,7 @@
       const date = document.getElementById('wDate').value || TODAY_STR;
       const tripId = document.getElementById('wVehicle').value;
       const crop = document.getElementById('wCrop').value;
-      const quality = document.getElementById('wQuality').value.trim();
+      const moisturePct = parseFloat(document.getElementById('wMoisturePct').value) || 0;
       const bags = getEnteredBagWeights(false);
 
       if (!mobile || !farmerName) {
@@ -1802,14 +2429,14 @@
       const grossKg = bags.reduce((s, w) => s + w, 0);
       const deductOn = document.getElementById('wBardanaToggle').checked;
       const gramsPerBag = deductOn ? (parseFloat(document.getElementById('wBardanaGrams').value) || 0) : 0;
-      const netKg = Math.max(0, grossKg - (bags.length * gramsPerBag) / 1000);
+      const afterBardanaKg = Math.max(0, grossKg - (bags.length * gramsPerBag) / 1000);
+      const netKg = Math.max(0, afterBardanaKg * (1 - moisturePct / 100));
       const netQuintal = Number((netKg / 100).toFixed(3));
 
       const rateVal = parseFloat(document.getElementById('wRate').value);
       const ratePerQuintal = (!isNaN(rateVal) && rateVal > 0) ? rateVal : null;
       const totalAmount = ratePerQuintal ? Math.round(netQuintal * ratePerQuintal) : 0;
 
-      // Upsert Farmer Profile (Prevents duplicate farmer accounts)
       const existingFarmer = appState.farmers.find(f => f.mobile === mobile);
       if (existingFarmer) {
         existingFarmer.name = farmerName;
@@ -1820,7 +2447,7 @@
       }
 
       const newEntry = {
-        id: "ENT-" + Math.floor(1000 + Math.random() * 9000),
+        id: "ENT-" + Math.floor(400 + Math.random() * 599),
         date,
         mobile,
         farmerName,
@@ -1829,7 +2456,7 @@
         tripId: tripObj.id,
         vehicleNo: tripObj.vehicleNo,
         crop,
-        quality,
+        moisturePct,
         bags,
         bardanaPerBagGrams: gramsPerBag,
         grossKg: Number(grossKg.toFixed(2)),
@@ -1840,7 +2467,7 @@
         auditLog: [
           {
             time: new Date().toLocaleString(),
-            action: `Created entry (${bags.length} bags, ${netQuintal.toFixed(3)} Qtl${ratePerQuintal ? ' @ ₹' + ratePerQuintal : ' — Rate Pending'})`
+            action: `Created slip (${bags.length} bags, ${netQuintal.toFixed(3)} Qtl${ratePerQuintal ? ' @ ₹' + ratePerQuintal : ' — Rate Pending'})`
           }
         ]
       };
@@ -1848,12 +2475,11 @@
       appState.entries.unshift(newEntry);
       saveState();
 
-      // Reset form for next farmer
       document.getElementById('wMobile').value = '';
       document.getElementById('wName').value = '';
       document.getElementById('wFather').value = '';
       document.getElementById('wVillage').value = '';
-      document.getElementById('wQuality').value = '';
+      document.getElementById('wMoisturePct').value = '0';
       document.getElementById('wRate').value = '';
       document.getElementById('wRate').disabled = false;
       document.getElementById('wRatePendingCheck').checked = false;
@@ -1861,7 +2487,7 @@
       clearBagBoxes();
 
       renderAll();
-      showToast(`Saved ${farmerName}'s entry (${newEntry.bags.length} bags, ${newEntry.netQuintal} Qtl)!`);
+      showToast(`Saved ${farmerName}'s slip (${newEntry.bags.length} bags, ${newEntry.netQuintal} Qtl)!`);
 
       if (openSlipAfter) {
         openFarmerSlipModal(newEntry.id);
@@ -1869,7 +2495,7 @@
     }
 
     /* ==========================================================================
-       7. TAB 3: OWN FLEET, TRIP EXPENSE & JAI SHREE GANESH VEHICLE SHEET
+       7. OWN FLEET, TRIP EXPENSE & JAI SHREE GANESH VEHICLE SHEET
        ========================================================================== */
     function renderFleetTrips() {
       const container = document.getElementById('fleetTripsContainer');
@@ -1884,18 +2510,16 @@
         const kmRun = Math.max(0, trip.endKm - trip.startKm);
         const mileage = trip.dieselLitres > 0 ? (kmRun / trip.dieselLitres).toFixed(2) : "0.0";
         const transportCostPerQtl = fieldQtl > 0 ? (totalTripExp / fieldQtl).toFixed(1) : "0";
-
-        // Factory Weighbridge Shrinkage Check
         const shrinkageKg = trip.factoryWeighbridgeKg ? (fieldNetKg - trip.factoryWeighbridgeKg) : 0;
 
         return `
           <div class="card" style="background:var(--bg-page); border:1.5px solid var(--border-strong);">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--border-stone); padding-bottom:12px; margin-bottom:12px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid var(--border-stone); padding-bottom:10px; margin-bottom:12px;">
               <div>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <span style="font-size:18px; font-weight:800; color:var(--green-dark);">🚛 ${trip.vehicleNo}</span>
-                  <span class="badge badge-cream">Date: ${trip.date}</span>
-                  <span class="badge badge-green">${tripEntries.length} Farmers • ${totalBags} Bags • ${fieldQtl.toFixed(3)} Qtl</span>
+                  <span style="font-size:17px; font-weight:800; color:var(--green-dark);">🚛 ${trip.vehicleNo}</span>
+                  <span class="badge badge-cream">${trip.date}</span>
+                  <span class="badge badge-green">${tripEntries.length} Farmers • ${totalBags} Bags • ${fieldQtl.toFixed(2)} Qtl</span>
                 </div>
                 <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">
                   Driver: <strong>${trip.driverName}</strong> (${trip.driverMobile}) • Route: <strong>${trip.route}</strong>
@@ -1903,10 +2527,10 @@
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn btn-primary btn-sm" onclick="openVehicleDispatchPrintModal('${trip.id}')">
-                  🖨️ JAI SHREE GANESH Vehicle Sheet
+                  🖨️ JAI SHREE GANESH Sheet
                 </button>
                 <button class="btn btn-cream btn-sm" onclick="openEditTripExpenseModal('${trip.id}')">
-                  ⛽ Edit Diesel & Expenses
+                  ⛽ Diesel & Expense
                 </button>
               </div>
             </div>
@@ -1914,23 +2538,23 @@
             <div class="kpi-grid" style="margin-bottom:0;">
               <div class="kpi-card">
                 <div class="kpi-label">Diesel & Mileage</div>
-                <div class="kpi-value" style="font-size:19px;">${formatINR(trip.dieselCost)} (${trip.dieselLitres} L)</div>
-                <div class="kpi-sub">Run: ${kmRun} KM • Mileage: <strong>${mileage} KM/L</strong></div>
+                <div class="kpi-value" style="font-size:18px;">${formatINR(trip.dieselCost)} (${trip.dieselLitres} L)</div>
+                <div class="kpi-sub">${kmRun} KM • <strong>${mileage} KM/L</strong></div>
               </div>
               <div class="kpi-card">
                 <div class="kpi-label">Total Trip Expense</div>
-                <div class="kpi-value" style="font-size:19px;">${formatINR(totalTripExp)}</div>
-                <div class="kpi-sub">Food/Toll: ₹${trip.driverFoodToll} • Hamali: ₹${trip.loadingHamali} • Repair: ₹${trip.repairOther}</div>
+                <div class="kpi-value" style="font-size:18px;">${formatINR(totalTripExp)}</div>
+                <div class="kpi-sub">Toll/Food: ₹${trip.driverFoodToll} • Hamali: ₹${trip.loadingHamali}</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-label">Driver Cash Advance</div>
-                <div class="kpi-value" style="font-size:19px;">${formatINR(trip.driverAdvance)}</div>
-                <div class="kpi-sub">Balance with Driver: <strong>${formatINR(driverCashBalance)}</strong></div>
+                <div class="kpi-label">Driver Cash Balance</div>
+                <div class="kpi-value" style="font-size:18px;">${formatINR(driverCashBalance)}</div>
+                <div class="kpi-sub">Advance given: ${formatINR(trip.driverAdvance)}</div>
               </div>
               <div class="kpi-card ${shrinkageKg > 15 ? 'highlight-amber' : 'highlight-green'}">
-                <div class="kpi-label">Landed Cost & Gate Weight</div>
-                <div class="kpi-value" style="font-size:19px;">+₹${transportCostPerQtl} / Qtl</div>
-                <div class="kpi-sub">Field: ${fieldNetKg.toFixed(1)} kg | Factory Gate: ${trip.factoryWeighbridgeKg || fieldNetKg} kg (Diff: ${shrinkageKg.toFixed(1)} kg)</div>
+                <div class="kpi-label">Landed Cost & Gate Diff</div>
+                <div class="kpi-value" style="font-size:18px;">+₹${transportCostPerQtl} / Qtl</div>
+                <div class="kpi-sub">Field: ${fieldNetKg.toFixed(0)} kg | Gate: ${trip.factoryWeighbridgeKg || fieldNetKg.toFixed(0)} kg</div>
               </div>
             </div>
           </div>
@@ -1944,35 +2568,29 @@
       const totalUnits = list.reduce((s, e) => s + e.bags.length, 0);
       const totalKg = list.reduce((s, e) => s + e.netKg, 0);
 
-      const html = `
+      openModal(`Vehicle Summary — ${trip.vehicleNo}`, `
         <div class="no-print" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:13px; color:var(--text-muted);">Official Vehicle Consolidation Summary (Photo Format)</span>
-          <button class="btn btn-primary btn-sm" onclick="printElement('dispatchSheetPrint')">🖨️ Print Vehicle Sheet</button>
+          <span style="font-size:12px; color:var(--text-muted);">Official Vehicle Consolidation Sheet</span>
+          <button class="btn btn-primary btn-sm" onclick="printElement('dispatchSheetPrint')">🖨️ Print Sheet</button>
         </div>
         <div id="dispatchSheetPrint" class="dispatch-paper">
-          <div style="text-align:center; font-weight:800; font-size:18px; letter-spacing:1px; margin-bottom:10px;">
+          <div style="text-align:center; font-weight:800; font-size:18px; letter-spacing:1px; margin-bottom:8px;">
             JAI SHREE GANESH
           </div>
-          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:14px; margin-bottom:4px;">
-            <div>Party Name: SELF FACTORY GODOWN</div>
-            <div></div>
-          </div>
-          <div style="font-weight:700; font-size:14px; margin-bottom:6px;">
-            Address: Agro Processing Unit • Driver: ${trip.driverName} (${trip.driverMobile})
-          </div>
-          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:15px; margin-bottom:12px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:3px;">Party Name: SELF FACTORY GODOWN</div>
+          <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Address: Agro Processing Unit • Driver: ${trip.driverName} (${trip.driverMobile})</div>
+          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:15px; margin-bottom:10px;">
             <div>VAHAN NO: ${trip.vehicleNo}</div>
             <div>DATE: ${trip.date}</div>
           </div>
-
-          <table style="width:100%; border-collapse:collapse; font-size:14px;">
+          <table style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
-              <tr style="background:#F3EFE6;">
-                <th style="width:50px; text-align:center;">S.No</th>
+              <tr style="background:#F3EFEA;">
+                <th style="width:45px; text-align:center;">S.No</th>
                 <th>NAME (FARMER / FATHER)</th>
                 <th>CROP</th>
-                <th style="width:100px; text-align:right;">UNIT (BAGS)</th>
-                <th style="width:120px; text-align:right;">NET KG</th>
+                <th style="text-align:right;">UNIT</th>
+                <th style="text-align:right;">KG</th>
               </tr>
             </thead>
             <tbody>
@@ -1985,7 +2603,7 @@
                   <td style="text-align:right; font-weight:700;">${e.netKg.toFixed(1)}</td>
                 </tr>
               `).join('')}
-              <tr style="background:#F3EFE6; font-weight:800; font-size:15px;">
+              <tr style="background:#F3EFEA; font-weight:800; font-size:14px;">
                 <td colspan="3" style="text-align:right;">GRAND TOTAL</td>
                 <td style="text-align:right;">${totalUnits}</td>
                 <td style="text-align:right;">${totalKg.toFixed(1)}</td>
@@ -1993,8 +2611,7 @@
             </tbody>
           </table>
         </div>
-      `;
-      openModal(`Vehicle Dispatch Sheet — ${trip.vehicleNo}`, html);
+      `);
     }
 
     function openNewTripModal() {
@@ -2018,19 +2635,19 @@
           </div>
           <div class="form-group">
             <label class="form-label">Village Route</label>
-            <input type="text" id="ntRoute" class="form-control" placeholder="e.g. Osian - Phalodi" />
+            <input type="text" id="ntRoute" class="form-control" placeholder="e.g. Bhiyand - Phalodi" />
           </div>
           <div class="form-group">
             <label class="form-label">Driver Cash Advance (₹)</label>
-            <input type="number" id="ntAdv" class="form-control" value="5000" />
+            <input type="number" id="ntAdv" class="form-control" value="6000" />
           </div>
           <div class="form-group">
             <label class="form-label">Diesel Litres</label>
-            <input type="number" id="ntDieselL" class="form-control" value="40" />
+            <input type="number" id="ntDieselL" class="form-control" value="45" />
           </div>
           <div class="form-group">
             <label class="form-label">Diesel Cost (₹)</label>
-            <input type="number" id="ntDieselCost" class="form-control" value="3600" />
+            <input type="number" id="ntDieselCost" class="form-control" value="4050" />
           </div>
         </div>
         <div style="margin-top:14px; text-align:right;">
@@ -2047,11 +2664,11 @@
         return;
       }
       appState.trips.unshift({
-        id: "TRIP-" + Math.floor(200 + Math.random() * 800),
+        id: "TRIP-" + Math.floor(300 + Math.random() * 700),
         vehicleNo,
         driverName,
         driverMobile: document.getElementById('ntMob').value.trim(),
-        route: document.getElementById('ntRoute').value.trim() || "Local Village Route",
+        route: document.getElementById('ntRoute').value.trim() || "Village Route",
         date: document.getElementById('ntDate').value || TODAY_STR,
         startKm: 10000,
         endKm: 10180,
@@ -2086,32 +2703,20 @@
             <input type="number" id="etDieselCost" class="form-control" value="${t.dieselCost}" />
           </div>
           <div class="form-group">
-            <label class="form-label">Driver Food & Toll (₹)</label>
+            <label class="form-label">Food & Toll (₹)</label>
             <input type="number" id="etFood" class="form-control" value="${t.driverFoodToll}" />
           </div>
           <div class="form-group">
-            <label class="form-label">Loading / Hamali (₹)</label>
+            <label class="form-label">Loading Hamali (₹)</label>
             <input type="number" id="etHamali" class="form-control" value="${t.loadingHamali}" />
           </div>
           <div class="form-group">
-            <label class="form-label">Repair / Other Expense (₹)</label>
-            <input type="number" id="etRepair" class="form-control" value="${t.repairOther}" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Start KM</label>
-            <input type="number" id="etStartKm" class="form-control" value="${t.startKm}" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">End KM</label>
-            <input type="number" id="etEndKm" class="form-control" value="${t.endKm}" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Factory Weighbridge Net KG</label>
+            <label class="form-label">Factory Gate Weight (KG)</label>
             <input type="number" step="0.1" id="etGateKg" class="form-control" value="${t.factoryWeighbridgeKg}" />
           </div>
         </div>
         <div style="margin-top:14px; text-align:right;">
-          <button class="btn btn-primary" onclick="saveTripExpenseEdits('${t.id}')">💾 Update Trip Record</button>
+          <button class="btn btn-primary" onclick="saveTripExpenseEdits('${t.id}')">💾 Update Trip</button>
         </div>
       `);
     }
@@ -2123,18 +2728,112 @@
       t.dieselCost = parseFloat(document.getElementById('etDieselCost').value) || 0;
       t.driverFoodToll = parseFloat(document.getElementById('etFood').value) || 0;
       t.loadingHamali = parseFloat(document.getElementById('etHamali').value) || 0;
-      t.repairOther = parseFloat(document.getElementById('etRepair').value) || 0;
-      t.startKm = parseFloat(document.getElementById('etStartKm').value) || 0;
-      t.endKm = parseFloat(document.getElementById('etEndKm').value) || 0;
       t.factoryWeighbridgeKg = parseFloat(document.getElementById('etGateKg').value) || 0;
       saveState();
       closeModal();
       renderAll();
-      showToast("Trip expenses & factory weighbridge weight updated!");
+      showToast("Trip expenses updated!");
     }
 
     /* ==========================================================================
-       8. TAB 4: FARMER LIFETIME KHATA, PAYMENTS & AUDIT LOG
+       8. LIVE GODOWN INVENTORY & OUTWARD DISPATCH (गोदाम इन्वेंटरी)
+       ========================================================================== */
+    function computeCropInventoryStats() {
+      const crops = ["Jeera", "Moongfali", "Isabgol", "Sarson"];
+      return crops.map(crop => {
+        const inList = appState.entries.filter(e => e.crop === crop);
+        const outList = appState.outwardSales.filter(o => o.crop === crop);
+
+        const totalInwardQtl = inList.reduce((s, e) => s + e.netQuintal, 0);
+        const totalOutwardQtl = outList.reduce((s, o) => s + o.soldQuintals, 0);
+        const totalLossQtl = outList.reduce((s, o) => s + (o.cleaningLossQtl || 0), 0);
+        const closingQtl = Math.max(0, totalInwardQtl - totalOutwardQtl - totalLossQtl);
+
+        // Estimate average rate from priced entries
+        const priced = inList.filter(e => e.ratePerQuintal > 0);
+        const avgRate = priced.length
+          ? priced.reduce((s, e) => s + e.ratePerQuintal, 0) / priced.length
+          : (crop === 'Jeera' ? 24500 : crop === 'Moongfali' ? 6200 : crop === 'Isabgol' ? 13800 : 5600);
+
+        return {
+          crop,
+          totalInwardQtl,
+          totalOutwardQtl,
+          totalLossQtl,
+          closingQtl,
+          avgRate: Math.round(avgRate),
+          estValue: Math.round(closingQtl * avgRate)
+        };
+      });
+    }
+
+    function renderGodownInventory() {
+      document.getElementById('outDate').value = TODAY_STR;
+      const stats = computeCropInventoryStats();
+
+      document.getElementById('inventoryCropCards').innerHTML = stats.map(s => `
+        <div class="kpi-card ${s.closingQtl > 0 ? 'highlight-green' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="kpi-label" style="color:var(--green-dark); font-size:13px;">🌱 ${s.crop}</span>
+            <span class="badge badge-cream">Avg ₹${s.avgRate.toLocaleString('en-IN')}/Qtl</span>
+          </div>
+          <div class="kpi-value" style="margin-top:4px;">${s.closingQtl.toFixed(2)} Qtl</div>
+          <div class="kpi-sub">
+            Est. Stock Value: <strong>${formatINR(s.estValue)}</strong><br/>
+            In: ${s.totalInwardQtl.toFixed(1)} Qtl • Sold: ${s.totalOutwardQtl.toFixed(1)} Qtl • Loss: ${s.totalLossQtl.toFixed(1)} Qtl
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('outwardSalesTableBody').innerHTML = appState.outwardSales.map(o => `
+        <tr>
+          <td><strong>${o.date}</strong></td>
+          <td><strong>${o.partyName}</strong></td>
+          <td><span class="badge badge-green">${o.crop}</span></td>
+          <td><strong>${o.soldQuintals.toFixed(2)} Qtl</strong></td>
+          <td>${(o.cleaningLossQtl || 0).toFixed(2)} Qtl</td>
+          <td>₹ ${o.saleRate.toLocaleString('en-IN')} / Qtl</td>
+          <td><strong style="color:var(--green-dark);">${formatINR(o.totalSaleValue)}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function saveOutwardSale() {
+      const date = document.getElementById('outDate').value || TODAY_STR;
+      const partyName = document.getElementById('outParty').value.trim();
+      const crop = document.getElementById('outCrop').value;
+      const soldQuintals = parseFloat(document.getElementById('outQtl').value);
+      const cleaningLossQtl = parseFloat(document.getElementById('outLossQtl').value) || 0;
+      const saleRate = parseFloat(document.getElementById('outRate').value) || 0;
+
+      if (!partyName || !soldQuintals || soldQuintals <= 0) {
+        showToast("Enter Buyer Party Name and Sold Quintals.");
+        return;
+      }
+
+      appState.outwardSales.unshift({
+        id: "OUT-" + Math.floor(600 + Math.random() * 399),
+        date,
+        partyName,
+        crop,
+        soldQuintals,
+        cleaningLossQtl,
+        saleRate,
+        totalSaleValue: Math.round(soldQuintals * saleRate)
+      });
+      saveState();
+
+      document.getElementById('outParty').value = '';
+      document.getElementById('outQtl').value = '';
+      document.getElementById('outLossQtl').value = '0';
+      document.getElementById('outRate').value = '';
+
+      renderAll();
+      showToast(`Recorded ${soldQuintals} Qtl ${crop} outward sale & updated Godown Stock!`);
+    }
+
+    /* ==========================================================================
+       9. FARMER KHATA & MULTI-YEAR (TODAY / MONTH / 1-YR / 2-YR / CUSTOM) REPORT
        ========================================================================== */
     function renderLedgerDropdown() {
       const sel = document.getElementById('ledgerFarmerSelect');
@@ -2162,169 +2861,273 @@
       const balanceDue = totalBilled - totalPaid;
 
       document.getElementById('farmerLedgerContent').innerHTML = `
-        <div style="background:var(--bg-cream); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-strong); margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div style="background:var(--bg-cream); padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border-strong); margin-bottom:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
           <div>
-            <h3 style="font-size:18px; font-weight:800; color:var(--green-dark);">👨‍🌾 ${farmer.name} ${farmer.father ? '(' + farmer.father + ')' : ''}</h3>
-            <div style="font-size:13px; color:var(--text-muted);">Village: <strong>${farmer.village || 'N/A'}</strong> • Unique Mobile ID: <strong>${farmer.mobile}</strong></div>
+            <div style="font-size:16px; font-weight:800; color:var(--green-dark);">👨‍🌾 ${farmer.name} ${farmer.father ? '(' + farmer.father + ')' : ''}</div>
+            <div style="font-size:12px; color:var(--text-muted);">Village: <strong>${farmer.village || 'N/A'}</strong> • Mobile: <strong>${farmer.mobile}</strong></div>
           </div>
           <button class="btn btn-primary btn-sm" onclick="openRecordPaymentModal('${farmer.mobile}')">
-            💸 Record Payment to Farmer
+            💸 Record Payment
           </button>
         </div>
 
-        <div class="kpi-grid">
+        <div class="kpi-grid" style="margin-bottom:12px;">
           <div class="kpi-card">
-            <div class="kpi-label">Lifetime Supplied Stock</div>
-            <div class="kpi-value">${totalQtl.toFixed(3)} Qtl</div>
-            <div class="kpi-sub">Across ${entries.length} purchase dates</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Total Billed Amount</div>
-            <div class="kpi-value">${formatINR(totalBilled)}</div>
-            <div class="kpi-sub">Confirmed priced lots</div>
+            <div class="kpi-label">Lifetime Supplied</div>
+            <div class="kpi-value" style="font-size:19px;">${totalQtl.toFixed(2)} Qtl</div>
+            <div class="kpi-sub">${entries.length} slips across dates</div>
           </div>
           <div class="kpi-card highlight-green">
-            <div class="kpi-label">Total Paid (Cash / Bank)</div>
-            <div class="kpi-value">${formatINR(totalPaid)}</div>
-            <div class="kpi-sub">${payments.length} payment transactions</div>
+            <div class="kpi-label">Paid / Billed</div>
+            <div class="kpi-value" style="font-size:18px;">${formatINR(totalPaid)}</div>
+            <div class="kpi-sub">Total Billed: ${formatINR(totalBilled)}</div>
           </div>
           <div class="kpi-card ${balanceDue > 0 ? 'highlight-amber' : 'highlight-green'}">
-            <div class="kpi-label">Net Balance Payable</div>
-            <div class="kpi-value">${formatINR(balanceDue)}</div>
-            <div class="kpi-sub">${balanceDue > 0 ? 'Remaining balance to pay farmer' : 'Account settled'}</div>
+            <div class="kpi-label">Net Balance Due</div>
+            <div class="kpi-value" style="font-size:19px;">${formatINR(balanceDue)}</div>
+            <div class="kpi-sub">${balanceDue > 0 ? 'Payable to farmer' : 'Settled'}</div>
           </div>
         </div>
 
-        <h4 style="font-size:14px; font-weight:700; color:var(--green-dark); margin:12px 0 6px;">1. Supply History & Audit Log (सभी तारीखों का माल और बदलाव हिस्ट्री)</h4>
-        <div class="table-wrap" style="margin-bottom:16px;">
+        <div class="table-wrap" style="margin-bottom:12px;">
           <table>
             <thead>
               <tr>
                 <th>Date</th>
-                <th>Vehicle</th>
-                <th>Crop</th>
-                <th>Bags</th>
+                <th>Crop / Veh</th>
                 <th>Net Qtl</th>
-                <th>Rate</th>
-                <th>Amount</th>
-                <th>Audit Trail (Edit History)</th>
-                <th>Action</th>
+                <th>Rate / Total</th>
+                <th>Audit Log</th>
               </tr>
             </thead>
             <tbody>
               ${entries.map(e => `
                 <tr>
                   <td><strong>${e.date}</strong></td>
-                  <td>${e.vehicleNo}</td>
-                  <td><span class="badge badge-green">${e.crop}</span></td>
-                  <td>${e.bags.length}</td>
+                  <td><span class="badge badge-green">${e.crop}</span><div style="font-size:11px;">${e.vehicleNo}</div></td>
                   <td><strong>${e.netQuintal.toFixed(3)}</strong></td>
-                  <td>${e.ratePerQuintal ? '₹ ' + e.ratePerQuintal : '<span class="badge badge-amber">Pending</span>'}</td>
-                  <td><strong>${e.ratePerQuintal ? formatINR(e.totalAmount) : '—'}</strong></td>
-                  <td style="font-size:11px; color:var(--text-muted); max-width:240px;">
-                    ${(e.auditLog || []).map(log => `<div>• <strong>${log.time}:</strong> ${log.action}</div>`).join('')}
-                  </td>
-                  <td>
-                    <button class="btn btn-cream btn-sm" onclick="openEditEntryModal('${e.id}')">✏️ Edit</button>
+                  <td>${e.ratePerQuintal ? `₹${e.ratePerQuintal}<br/><strong>${formatINR(e.totalAmount)}</strong>` : '<span class="badge badge-amber">Pending</span>'}</td>
+                  <td style="font-size:11px; color:var(--text-muted);">
+                    ${(e.auditLog || []).map(l => `<div>• ${l.action}</div>`).join('')}
                   </td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
         </div>
+      `;
+    }
 
-        <h4 style="font-size:14px; font-weight:700; color:var(--green-dark); margin:12px 0 6px;">2. Payment Ledger (भुगतान विवरण)</h4>
+    function jumpToDateReport(preset) {
+      switchTab('ledger');
+      applyDatePreset(preset);
+    }
+
+    function applyDatePreset(preset) {
+      document.querySelectorAll('[data-range]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-range') === preset);
+      });
+
+      const toInp = document.getElementById('repToDate');
+      const fromInp = document.getElementById('repFromDate');
+      toInp.value = TODAY_STR;
+
+      if (preset === 'TODAY') {
+        fromInp.value = TODAY_STR;
+      } else if (preset === 'MONTH') {
+        fromInp.value = getDaysAgo(30);
+      } else if (preset === '1YEAR') {
+        fromInp.value = getDaysAgo(365);
+      } else if (preset === '2YEARS') {
+        fromInp.value = getDaysAgo(730);
+      }
+      renderRangeReport();
+    }
+
+    function getFilteredRangeData() {
+      const from = document.getElementById('repFromDate').value || TODAY_STR;
+      const to = document.getElementById('repToDate').value || TODAY_STR;
+
+      const entries = appState.entries.filter(e => e.date >= from && e.date <= to);
+      const trips = appState.trips.filter(t => t.date >= from && t.date <= to);
+      const otherExp = appState.otherExpenses.filter(x => x.date >= from && x.date <= to);
+      const outward = appState.outwardSales.filter(o => o.date >= from && o.date <= to);
+
+      return { from, to, entries, trips, otherExp, outward };
+    }
+
+    function renderRangeReport() {
+      const { from, to, entries, trips, otherExp, outward } = getFilteredRangeData();
+
+      const totalBags = entries.reduce((s, e) => s + e.bags.length, 0);
+      const totalQtl = entries.reduce((s, e) => s + e.netQuintal, 0);
+      const billedTotal = entries.reduce((s, e) => s + (e.ratePerQuintal ? e.totalAmount : 0), 0);
+      const pendingQtl = entries.filter(e => !e.ratePerQuintal).reduce((s, e) => s + e.netQuintal, 0);
+
+      const tripExp = trips.reduce((s, t) => s + t.dieselCost + t.driverFoodToll + t.loadingHamali + t.repairOther, 0);
+      const factExp = otherExp.reduce((s, x) => s + x.amount, 0);
+      const totalExpense = tripExp + factExp;
+      const outwardValue = outward.reduce((s, o) => s + o.totalSaleValue, 0);
+
+      // Crop-wise breakdown for the selected range
+      const crops = ["Jeera", "Moongfali", "Isabgol", "Sarson"];
+      const cropRows = crops.map(c => {
+        const list = entries.filter(e => e.crop === c);
+        if (!list.length) return '';
+        const q = list.reduce((s, e) => s + e.netQuintal, 0);
+        const amt = list.reduce((s, e) => s + (e.ratePerQuintal ? e.totalAmount : 0), 0);
+        return `
+          <tr>
+            <td><strong>${c}</strong></td>
+            <td>${list.length} slips</td>
+            <td><strong>${q.toFixed(2)} Qtl</strong></td>
+            <td><strong>${formatINR(amt)}</strong></td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('rangeReportBody').innerHTML = `
+        <div style="border-bottom:1.5px solid var(--text-main); padding-bottom:8px; margin-bottom:12px;">
+          <div style="font-size:15px; font-weight:800; color:var(--green-dark);">JAI SHREE GANESH — PERIOD REPORT</div>
+          <div style="font-size:12px; color:var(--text-muted);">Period: <strong>${from}</strong> to <strong>${to}</strong> • ${entries.length} Purchase Slips</div>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:12px;">
+          <div class="kpi-card highlight-green">
+            <div class="kpi-label">Total Purchased Stock</div>
+            <div class="kpi-value" style="font-size:19px;">${totalQtl.toFixed(2)} Qtl</div>
+            <div class="kpi-sub">${totalBags} Total Bags (नग)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Purchase Value</div>
+            <div class="kpi-value" style="font-size:19px;">${formatINR(billedTotal)}</div>
+            <div class="kpi-sub">Pending Rate: ${pendingQtl.toFixed(2)} Qtl</div>
+          </div>
+          <div class="kpi-card highlight-amber">
+            <div class="kpi-label">Total Fleet + Factory Exp.</div>
+            <div class="kpi-value" style="font-size:19px;">${formatINR(totalExpense)}</div>
+            <div class="kpi-sub">Fleet: ${formatINR(tripExp)} • Factory: ${formatINR(factExp)}</div>
+          </div>
+          <div class="kpi-card highlight-cream">
+            <div class="kpi-label">Outward Sales Value</div>
+            <div class="kpi-value" style="font-size:19px;">${formatINR(outwardValue)}</div>
+            <div class="kpi-sub">${outward.length} dispatch bills in period</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Crop</th>
+                <th>Slips</th>
+                <th>Total Quintals</th>
+                <th>Billed Purchase Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cropRows || `<tr><td colspan="4" style="color:var(--text-muted);">No purchases in this date range.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Date</th>
-                <th>Payment Mode</th>
-                <th>Note / Reference</th>
-                <th>Amount Paid</th>
+                <th>Farmer</th>
+                <th>Crop</th>
+                <th>Net Qtl</th>
+                <th>Total (₹)</th>
               </tr>
             </thead>
             <tbody>
-              ${payments.length ? payments.map(p => `
+              ${entries.map(e => `
                 <tr>
-                  <td>${p.date}</td>
-                  <td><span class="badge badge-cream">${p.mode}</span></td>
-                  <td>${p.note || '—'}</td>
-                  <td><strong style="color:var(--green-dark);">${formatINR(p.amount)}</strong></td>
+                  <td>${e.date}</td>
+                  <td><strong>${e.farmerName}</strong> (${e.village || ''})</td>
+                  <td>${e.crop}</td>
+                  <td>${e.netQuintal.toFixed(2)}</td>
+                  <td>${e.ratePerQuintal ? formatINR(e.totalAmount) : 'Pending'}</td>
                 </tr>
-              `).join('') : `<tr><td colspan="4" style="color:var(--text-muted);">No payments recorded yet for this farmer.</td></tr>`}
+              `).join('')}
             </tbody>
           </table>
         </div>
       `;
     }
 
-    function openRecordPaymentModal(mobile) {
-      const f = appState.farmers.find(x => x.mobile === mobile);
-      openModal(`Record Payment — ${f.name}`, `
-        <div class="form-grid">
-          <div class="form-group">
-            <label class="form-label">Payment Date</label>
-            <input type="date" id="payDate" class="form-control" value="${TODAY_STR}" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Mode</label>
-            <select id="payMode" class="form-control">
-              <option value="RTGS / NEFT Bank">RTGS / NEFT Bank</option>
-              <option value="Cash Payment">Cash Payment (नकद)</option>
-              <option value="UPI Transfer">UPI Transfer</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Amount ₹ *</label>
-            <input type="number" id="payAmt" class="form-control" placeholder="e.g. 50000" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Note / Slip No</label>
-            <input type="text" id="payNote" class="form-control" placeholder="e.g. Paid via SBI" />
-          </div>
-        </div>
-        <div style="margin-top:14px; text-align:right;">
-          <button class="btn btn-primary" onclick="saveFarmerPayment('${mobile}')">💾 Save Payment</button>
-        </div>
-      `);
+    function exportRangeCsv() {
+      const { from, to, entries } = getFilteredRangeData();
+      const header = ["Date", "Slip ID", "Farmer Name", "Father Name", "Village", "Mobile", "Vehicle No", "Crop", "Bags", "Net Quintal", "Rate Per Qtl", "Total Amount"];
+      const csvRows = [header.join(",")];
+
+      entries.forEach(e => {
+        csvRows.push([
+          e.date,
+          e.id,
+          `"${e.farmerName}"`,
+          `"${e.fatherName || ''}"`,
+          `"${e.village || ''}"`,
+          e.mobile,
+          e.vehicleNo,
+          e.crop,
+          e.bags.length,
+          e.netQuintal.toFixed(3),
+          e.ratePerQuintal || "Pending",
+          e.totalAmount || 0
+        ].join(","));
+      });
+
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `JSG_Agro_Report_${from}_to_${to}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Excel (CSV) report downloaded!");
     }
 
-    function saveFarmerPayment(mobile) {
-      const amt = parseFloat(document.getElementById('payAmt').value);
-      if (!amt || amt <= 0) {
-        showToast("Please enter a valid payment amount.");
+    function addOtherExpense() {
+      const date = document.getElementById('expDate').value || TODAY_STR;
+      const category = document.getElementById('expCategory').value;
+      const note = document.getElementById('expNote').value.trim();
+      const amount = parseFloat(document.getElementById('expAmount').value);
+      if (!amount || amount <= 0) {
+        showToast("Enter a valid expense amount.");
         return;
       }
-      appState.payments.unshift({
-        id: "PAY-" + Math.floor(600 + Math.random() * 400),
-        date: document.getElementById('payDate').value || TODAY_STR,
-        mobile,
-        mode: document.getElementById('payMode').value,
-        amount: amt,
-        note: document.getElementById('payNote').value.trim()
+      appState.otherExpenses.unshift({
+        id: "EXP-" + Math.floor(100 + Math.random() * 899),
+        date,
+        category,
+        note: note || category,
+        amount
       });
       saveState();
-      closeModal();
+      document.getElementById('expNote').value = '';
+      document.getElementById('expAmount').value = '';
       renderAll();
-      showToast(`Payment of ${formatINR(amt)} recorded in farmer's ledger!`);
+      showToast(`Added ${formatINR(amount)} factory expense!`);
     }
 
     /* ==========================================================================
-       9. SET RATE, EDIT ENTRY (WITH AUDIT TRAIL) & WHATSAPP SLIP MODALS
+       10. MODALS: SET RATE, EDIT WITH AUDIT LOG, PAYMENT & WHATSAPP SLIP
        ========================================================================== */
     function openSetRateModal(entryId) {
       const e = appState.entries.find(x => x.id === entryId);
-      openModal(`Set Rate for ${e.farmerName} (${e.crop})`, `
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+      openModal(`Set Rate — ${e.farmerName} (${e.crop})`, `
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
           Net Weight: <strong>${e.netQuintal.toFixed(3)} Quintal</strong> (${e.bags.length} Bags) • Date: ${e.date}
         </p>
         <div class="form-group">
-          <label class="form-label">Final Rate per Quintal (₹ / क्विंटल)</label>
-          <input type="number" id="srInput" class="form-control" placeholder="e.g. 24200" autofocus />
+          <label class="form-label">Final Rate ₹ / Quintal</label>
+          <input type="number" id="srInput" class="form-control" placeholder="e.g. 24500" autofocus />
         </div>
         <div style="margin-top:14px; text-align:right;">
-          <button class="btn btn-primary" onclick="applyEntryRate('${e.id}')">✓ Update Rate & Calculate Bill</button>
+          <button class="btn btn-primary" onclick="applyEntryRate('${e.id}')">✓ Update Rate</button>
         </div>
       `);
     }
@@ -2336,25 +3139,24 @@
         return;
       }
       const e = appState.entries.find(x => x.id === entryId);
-      const oldRate = e.ratePerQuintal ? `₹${e.ratePerQuintal}` : "Pending";
       e.ratePerQuintal = rate;
       e.totalAmount = Math.round(e.netQuintal * rate);
       e.auditLog = e.auditLog || [];
       e.auditLog.push({
         time: new Date().toLocaleString(),
-        action: `Rate updated from ${oldRate} to ₹${rate}/Qtl (Total: ${formatINR(e.totalAmount)})`
+        action: `Rate set to ₹${rate}/Qtl (Total: ${formatINR(e.totalAmount)})`
       });
       saveState();
       closeModal();
       renderAll();
-      showToast(`Rate ₹${rate}/Qtl applied for ${e.farmerName}!`);
+      showToast(`Rate ₹${rate}/Qtl updated for ${e.farmerName}!`);
     }
 
     function openEditEntryModal(entryId) {
       const e = appState.entries.find(x => x.id === entryId);
-      openModal(`Edit Entry (${e.id}) — Audit Trail Protected`, `
-        <div style="background:var(--amber-soft); border:1px solid var(--amber-border); padding:8px 12px; border-radius:6px; font-size:12px; color:var(--amber-primary); margin-bottom:12px;">
-          ⚠️ Anti-Tamper Audit Active: Any changes made here are permanently logged with timestamp.
+      openModal(`Edit Slip (${e.id}) — Audit Protected`, `
+        <div style="background:var(--amber-soft); border:1px solid var(--amber-border); padding:8px 10px; border-radius:6px; font-size:12px; color:var(--amber-primary); margin-bottom:10px;">
+          ⚠️ Every edit is permanently recorded in the Audit Trail with timestamp.
         </div>
         <div class="form-grid">
           <div class="form-group">
@@ -2367,7 +3169,7 @@
               <option value="Jeera" ${e.crop === 'Jeera' ? 'selected' : ''}>Jeera</option>
               <option value="Moongfali" ${e.crop === 'Moongfali' ? 'selected' : ''}>Moongfali</option>
               <option value="Isabgol" ${e.crop === 'Isabgol' ? 'selected' : ''}>Isabgol</option>
-              <option value="Mustard" ${e.crop === 'Mustard' ? 'selected' : ''}>Mustard</option>
+              <option value="Sarson" ${e.crop === 'Sarson' ? 'selected' : ''}>Sarson</option>
             </select>
           </div>
           <div class="form-group">
@@ -2379,14 +3181,8 @@
             <input type="number" id="edRate" class="form-control" value="${e.ratePerQuintal || 0}" />
           </div>
         </div>
-        <div style="margin-top:12px;">
-          <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Previous Audit History:</div>
-          <div style="background:var(--bg-cream); padding:8px; border-radius:6px; font-size:11px;">
-            ${(e.auditLog || []).map(l => `<div>• <strong>${l.time}:</strong> ${l.action}</div>`).join('')}
-          </div>
-        </div>
         <div style="margin-top:14px; text-align:right;">
-          <button class="btn btn-primary" onclick="saveEntryEdits('${e.id}')">💾 Save Changes & Log Audit</button>
+          <button class="btn btn-primary" onclick="saveEntryEdits('${e.id}')">💾 Save Changes</button>
         </div>
       `);
     }
@@ -2399,51 +3195,99 @@
       const newRateRaw = parseFloat(document.getElementById('edRate').value);
       const newRate = newRateRaw > 0 ? newRateRaw : null;
 
-      const changeSummary = `Edited: ${e.netQuintal} Qtl -> ${newQtl} Qtl, Rate ${e.ratePerQuintal || 'Pending'} -> ${newRate || 'Pending'}`;
+      e.auditLog = e.auditLog || [];
+      e.auditLog.push({
+        time: new Date().toLocaleString(),
+        action: `Edited: ${e.netQuintal} Qtl -> ${newQtl} Qtl, Rate ${e.ratePerQuintal || 'Pending'} -> ${newRate || 'Pending'}`
+      });
+
       e.farmerName = newName || e.farmerName;
       e.crop = newCrop;
       e.netQuintal = Number(newQtl.toFixed(3));
       e.netKg = Number((newQtl * 100).toFixed(2));
       e.ratePerQuintal = newRate;
       e.totalAmount = newRate ? Math.round(e.netQuintal * newRate) : 0;
-      e.auditLog = e.auditLog || [];
-      e.auditLog.push({
-        time: new Date().toLocaleString(),
-        action: changeSummary
-      });
 
       saveState();
       closeModal();
       renderAll();
-      showToast("Entry updated & recorded in Audit Trail!");
+      showToast("Slip updated & logged in Audit Trail!");
+    }
+
+    function openRecordPaymentModal(mobile) {
+      const f = appState.farmers.find(x => x.mobile === mobile);
+      openModal(`Record Payment — ${f.name}`, `
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" id="payDate" class="form-control" value="${TODAY_STR}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mode</label>
+            <select id="payMode" class="form-control">
+              <option value="RTGS / NEFT Bank">RTGS / NEFT Bank</option>
+              <option value="Cash Payment">Cash Payment</option>
+              <option value="UPI Transfer">UPI Transfer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amount ₹ *</label>
+            <input type="number" id="payAmt" class="form-control" placeholder="50000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Note</label>
+            <input type="text" id="payNote" class="form-control" placeholder="Reference" />
+          </div>
+        </div>
+        <div style="margin-top:14px; text-align:right;">
+          <button class="btn btn-primary" onclick="saveFarmerPayment('${mobile}')">💾 Save Payment</button>
+        </div>
+      `);
+    }
+
+    function saveFarmerPayment(mobile) {
+      const amt = parseFloat(document.getElementById('payAmt').value);
+      if (!amt || amt <= 0) {
+        showToast("Enter a valid payment amount.");
+        return;
+      }
+      appState.payments.unshift({
+        id: "PAY-" + Math.floor(800 + Math.random() * 199),
+        date: document.getElementById('payDate').value || TODAY_STR,
+        mobile,
+        mode: document.getElementById('payMode').value,
+        amount: amt,
+        note: document.getElementById('payNote').value.trim()
+      });
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(`Payment of ${formatINR(amt)} recorded!`);
     }
 
     function openFarmerSlipModal(entryId) {
       const e = appState.entries.find(x => x.id === entryId);
-      const slipText = `*JAI SHREE GANESH — AGRO FACTORY*\nDate: ${e.date}\nFarmer: ${e.farmerName} (${e.village})\nMobile: ${e.mobile}\nVehicle: ${e.vehicleNo}\nCrop: ${e.crop}\nTotal Bags: ${e.bags.length} Nag\nNet Weight: ${e.netQuintal.toFixed(3)} Qtl (${e.netKg.toFixed(1)} KG)\nRate: ${e.ratePerQuintal ? '₹' + e.ratePerQuintal + '/Qtl' : 'Rate Pending'}\nTotal Amount: ${e.ratePerQuintal ? formatINR(e.totalAmount) : 'To be settled'}`;
+      const slipText = `*JAI SHREE GANESH — AGRO FACTORY*\nDate: ${e.date}\nFarmer: ${e.farmerName} (${e.village})\nMobile: ${e.mobile}\nVehicle: ${e.vehicleNo}\nCrop: ${e.crop}\nBags: ${e.bags.length} Nag\nNet Weight: ${e.netQuintal.toFixed(3)} Qtl (${e.netKg.toFixed(1)} KG)\nRate: ${e.ratePerQuintal ? '₹' + e.ratePerQuintal + '/Qtl' : 'Rate Pending'}\nTotal Amount: ${e.ratePerQuintal ? formatINR(e.totalAmount) : 'To be settled'}`;
 
-      openModal(`Farmer Digital Receipt — ${e.farmerName}`, `
-        <div style="background:var(--bg-cream); border:1.5px solid var(--border-strong); border-radius:10px; padding:16px; font-size:14px;">
-          <div style="text-align:center; font-weight:800; font-size:16px; color:var(--green-dark); border-bottom:1px dashed var(--border-strong); padding-bottom:8px; margin-bottom:10px;">
+      openModal(`Farmer Digital Slip — ${e.farmerName}`, `
+        <div style="background:var(--bg-cream); border:1.5px solid var(--border-strong); border-radius:10px; padding:14px; font-size:14px;">
+          <div style="text-align:center; font-weight:800; font-size:16px; color:var(--green-dark); border-bottom:1px dashed var(--border-strong); padding-bottom:6px; margin-bottom:8px;">
             JAI SHREE GANESH — किसान तौल पर्ची
           </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Date / तारीख:</span><strong>${e.date}</strong></div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Farmer / किसान:</span><strong>${e.farmerName} (${e.village})</strong></div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Vehicle / गाड़ी:</span><strong>${e.vehicleNo}</strong></div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Crop / फसल:</span><strong>${e.crop}</strong></div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Total Bags / कुल नग:</span><strong>${e.bags.length}</strong></div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Net Weight / पक्का वजन:</span><strong>${e.netQuintal.toFixed(3)} Qtl (${e.netKg.toFixed(1)} KG)</strong></div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Rate / भाव:</span><strong>${e.ratePerQuintal ? '₹ ' + e.ratePerQuintal + ' / Qtl' : 'Pending (भाव बाकी)'}</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Date:</span><strong>${e.date}</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Farmer:</span><strong>${e.farmerName} (${e.village})</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Vehicle:</span><strong>${e.vehicleNo}</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Crop:</span><strong>${e.crop}</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Total Bags:</span><strong>${e.bags.length} Nag</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Net Weight:</span><strong>${e.netQuintal.toFixed(3)} Qtl (${e.netKg.toFixed(1)} KG)</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Rate:</span><strong>${e.ratePerQuintal ? '₹ ' + e.ratePerQuintal + ' / Qtl' : 'Rate Pending'}</strong></div>
           <div style="display:flex; justify-content:space-between; border-top:1px dashed var(--border-strong); padding-top:8px; margin-top:8px; font-size:16px;">
-            <span>Payable / कुल रकम:</span>
+            <span>Payable:</span>
             <strong style="color:var(--green-dark);">${e.ratePerQuintal ? formatINR(e.totalAmount) : 'Rate Pending'}</strong>
           </div>
-          <div style="margin-top:10px; font-size:11px; color:var(--text-muted);">
-            Bag Weights (KG): ${e.bags.join(', ')}
-          </div>
         </div>
-        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
-          <button class="btn btn-cream btn-sm" onclick="copyTextToClipboard(\`${slipText.replace(/`/g, '')}\`)">📋 Copy WhatsApp Text</button>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+          <button class="btn btn-cream btn-sm" onclick="copyTextToClipboard(\`${slipText.replace(/`/g, '')}\`)">📋 Copy Text</button>
           <a class="btn btn-primary btn-sm" target="_blank" href="https://wa.me/91${e.mobile}?text=${encodeURIComponent(slipText)}">📲 Send on WhatsApp</a>
         </div>
       `);
@@ -2456,7 +3300,7 @@
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast("Receipt copied! Paste directly in WhatsApp.");
+      showToast("Slip copied! Ready to paste in WhatsApp.");
     }
 
     function printElement(elementId) {
@@ -2469,228 +3313,22 @@
     }
 
     /* ==========================================================================
-       10. TAB 5: DAILY CLOSING PDF & FACTORY OTHER EXPENSES
-       ========================================================================== */
-    function openDailyClosingPrint() {
-      switchTab('dailyPdf');
-      setTimeout(() => window.print(), 250);
-    }
-
-    function addOtherExpense() {
-      const date = document.getElementById('closingReportDate').value || TODAY_STR;
-      const category = document.getElementById('expCategory').value;
-      const note = document.getElementById('expNote').value.trim();
-      const amount = parseFloat(document.getElementById('expAmount').value);
-
-      if (!amount || amount <= 0) {
-        showToast("Please enter a valid expense amount.");
-        return;
-      }
-
-      appState.otherExpenses.unshift({
-        id: "EXP-" + Math.floor(100 + Math.random() * 900),
-        date,
-        category,
-        note: note || category,
-        amount
-      });
-      saveState();
-      document.getElementById('expNote').value = '';
-      document.getElementById('expAmount').value = '';
-      renderDailyClosingReport();
-      renderDashboard();
-      showToast(`Added ${formatINR(amount)} factory expense!`);
-    }
-
-    function renderDailyClosingReport() {
-      const dateInput = document.getElementById('closingReportDate');
-      if (!dateInput.value) dateInput.value = TODAY_STR;
-      const selDate = dateInput.value;
-
-      const dayEntries = appState.entries.filter(e => e.date === selDate);
-      const dayTrips = appState.trips.filter(t => t.date === selDate);
-      const dayOtherExp = appState.otherExpenses.filter(x => x.date === selDate);
-      const dayPayments = appState.payments.filter(p => p.date === selDate);
-
-      const totalBags = dayEntries.reduce((s, e) => s + e.bags.length, 0);
-      const totalQtl = dayEntries.reduce((s, e) => s + e.netQuintal, 0);
-      const pricedEntries = dayEntries.filter(e => e.ratePerQuintal);
-      const unpricedEntries = dayEntries.filter(e => !e.ratePerQuintal);
-      const totalPricedAmt = pricedEntries.reduce((s, e) => s + e.totalAmount, 0);
-      const unpricedQtl = unpricedEntries.reduce((s, e) => s + e.netQuintal, 0);
-
-      const totalTripExpense = dayTrips.reduce((s, t) => s + t.dieselCost + t.driverFoodToll + t.loadingHamali + t.repairOther, 0);
-      const totalFactoryExpense = dayOtherExp.reduce((s, x) => s + x.amount, 0);
-      const totalPaidToday = dayPayments.reduce((s, p) => s + p.amount, 0);
-
-      // Crop-wise totals for PDF
-      const cropGroups = {};
-      dayEntries.forEach(e => {
-        if (!cropGroups[e.crop]) cropGroups[e.crop] = { bags: 0, qtl: 0, billed: 0, pendingQtl: 0 };
-        cropGroups[e.crop].bags += e.bags.length;
-        cropGroups[e.crop].qtl += e.netQuintal;
-        if (e.ratePerQuintal) cropGroups[e.crop].billed += e.totalAmount;
-        else cropGroups[e.crop].pendingQtl += e.netQuintal;
-      });
-
-      document.getElementById('dailyClosingSheet').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid var(--text-main); padding-bottom:10px; margin-bottom:14px;">
-          <div>
-            <div style="font-size:20px; font-weight:800; color:var(--green-dark);">JAI SHREE GANESH — DAILY CLOSING REGISTER</div>
-            <div style="font-size:12px; color:var(--text-muted);">Direct Farm-to-Factory Procurement, Fleet Diesel & Daily Cash Summary</div>
-          </div>
-          <div style="text-align:right;">
-            <div style="font-size:15px; font-weight:800;">Report Date: ${selDate}</div>
-            <div style="font-size:12px; color:var(--text-muted);">Total Farmers: ${dayEntries.length} | Vehicles: ${dayTrips.length}</div>
-          </div>
-        </div>
-
-        <!-- TOP SUMMARY BOXES -->
-        <div class="kpi-grid" style="margin-bottom:14px;">
-          <div class="kpi-card highlight-green">
-            <div class="kpi-label">Total Stock Arrived</div>
-            <div class="kpi-value" style="font-size:20px;">${totalQtl.toFixed(3)} Qtl</div>
-            <div class="kpi-sub">${totalBags} Total Bags across ${dayEntries.length} Farmers</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Priced Purchase Value</div>
-            <div class="kpi-value" style="font-size:20px;">${formatINR(totalPricedAmt)}</div>
-            <div class="kpi-sub">Unpriced Stock: ${unpricedQtl.toFixed(3)} Qtl (${unpricedEntries.length} slips)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Total Daily Expenses</div>
-            <div class="kpi-value" style="font-size:20px;">${formatINR(totalTripExpense + totalFactoryExpense)}</div>
-            <div class="kpi-sub">Trips/Diesel: ${formatINR(totalTripExpense)} + Factory: ${formatINR(totalFactoryExpense)}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Paid to Farmers Today</div>
-            <div class="kpi-value" style="font-size:20px;">${formatINR(totalPaidToday)}</div>
-            <div class="kpi-sub">${dayPayments.length} payment payouts recorded</div>
-          </div>
-        </div>
-
-        <!-- CROP SUMMARY TABLE -->
-        <h4 style="font-size:13px; font-weight:800; margin-bottom:6px; text-transform:uppercase;">A. Crop-Wise Summary (फसल अनुसार टोटल)</h4>
-        <div class="table-wrap" style="margin-bottom:14px;">
-          <table>
-            <thead>
-              <tr>
-                <th>Crop</th>
-                <th>Total Bags</th>
-                <th>Total Net Quintal</th>
-                <th>Confirmed Billed Value</th>
-                <th>Rate Pending Stock</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${Object.keys(cropGroups).length ? Object.entries(cropGroups).map(([c, d]) => `
-                <tr>
-                  <td><strong>${c}</strong></td>
-                  <td>${d.bags}</td>
-                  <td><strong>${d.qtl.toFixed(3)} Qtl</strong></td>
-                  <td><strong>${formatINR(d.billed)}</strong></td>
-                  <td>${d.pendingQtl > 0 ? d.pendingQtl.toFixed(3) + ' Qtl' : 'Nil'}</td>
-                </tr>
-              `).join('') : `<tr><td colspan="5">No procurement entries on ${selDate}.</td></tr>`}
-            </tbody>
-          </table>
-        </div>
-
-        <!-- ALL FARMERS LIST FOR THE DAY -->
-        <h4 style="font-size:13px; font-weight:800; margin-bottom:6px; text-transform:uppercase;">B. Farmer-Wise Purchase Register (${dayEntries.length} Farmers)</h4>
-        <div class="table-wrap" style="margin-bottom:14px;">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Farmer Name & Village</th>
-                <th>Mobile</th>
-                <th>Vehicle</th>
-                <th>Crop</th>
-                <th>Bags</th>
-                <th>Net Qtl</th>
-                <th>Rate (₹/Qtl)</th>
-                <th>Total (₹)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${dayEntries.map((e, idx) => `
-                <tr>
-                  <td>${idx + 1}</td>
-                  <td><strong>${e.farmerName}</strong> (${e.village || ''})</td>
-                  <td>${e.mobile}</td>
-                  <td>${e.vehicleNo}</td>
-                  <td>${e.crop}</td>
-                  <td>${e.bags.length}</td>
-                  <td><strong>${e.netQuintal.toFixed(3)}</strong></td>
-                  <td>${e.ratePerQuintal ? '₹' + e.ratePerQuintal : 'Rate Pending'}</td>
-                  <td><strong>${e.ratePerQuintal ? formatINR(e.totalAmount) : 'Pending'}</strong></td>
-                </tr>
-              `).join('')}
-              <tr style="background:var(--bg-cream); font-weight:800;">
-                <td colspan="5" style="text-align:right;">DAY GRAND TOTAL</td>
-                <td>${totalBags}</td>
-                <td>${totalQtl.toFixed(3)} Qtl</td>
-                <td>—</td>
-                <td>${formatINR(totalPricedAmt)}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- FLEET & FACTORY EXPENSES -->
-        <h4 style="font-size:13px; font-weight:800; margin-bottom:6px; text-transform:uppercase;">C. Vehicle Trip & Factory Other Expenses</h4>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Type</th>
-                <th>Description / Vehicle</th>
-                <th>Amount (₹)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${dayTrips.map(t => {
-                const exp = t.dieselCost + t.driverFoodToll + t.loadingHamali + t.repairOther;
-                return `
-                  <tr>
-                    <td><span class="badge badge-cream">Own Fleet Trip</span></td>
-                    <td><strong>${t.vehicleNo}</strong> (${t.driverName}) — Diesel ₹${t.dieselCost} (${t.dieselLitres}L), Food/Toll ₹${t.driverFoodToll}, Hamali ₹${t.loadingHamali}</td>
-                    <td><strong>${formatINR(exp)}</strong></td>
-                  </tr>
-                `;
-              }).join('')}
-              ${dayOtherExp.map(x => `
-                <tr>
-                  <td><span class="badge badge-amber">${x.category}</span></td>
-                  <td>${x.note}</td>
-                  <td><strong>${formatINR(x.amount)}</strong></td>
-                </tr>
-              `).join('')}
-              <tr style="background:var(--bg-cream); font-weight:800;">
-                <td colspan="2" style="text-align:right;">TOTAL DAY EXPENSES (FLEET + FACTORY)</td>
-                <td>${formatINR(totalTripExpense + totalFactoryExpense)}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    /* ==========================================================================
-       11. MASTER RENDER & BOOTSTRAP
+       11. MASTER RENDER & INIT
        ========================================================================== */
     function renderAll() {
       applyTranslations();
       renderDashboard();
       populateVehicleDropdown();
       renderFleetTrips();
+      renderGodownInventory();
       renderLedgerDropdown();
-      renderDailyClosingReport();
+      renderRangeReport();
     }
 
     window.onload = function () {
+      document.getElementById('expDate').value = TODAY_STR;
       initWeighingForm();
+      applyDatePreset('TODAY');
       renderAll();
     };
   </script>
